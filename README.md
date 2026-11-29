@@ -2,16 +2,16 @@
 
 Markr turns an assignment brief into a checklist, then checks your draft against it so you don't lose marks to something you missed.
 Semester project for Digital Transformation (BPINFOR-131), University of Luxembourg, WS2026-27.
-Status: **M3 MVP**, tag `m3`. It only checks your work, it never writes it.
+Status: **M3 MVP** (tag `m3`) plus the changes made after the M3 feedback (dashboard, saved assignments, .docx upload). It only checks your work, it never writes it.
 
 ## 1. What it does
 
-1. Upload or paste a brief (PDF or text).
-2. Markr lists the requirements. Under each one it shows the sentence of the brief it came from.
-3. Upload or paste your draft.
-4. Each requirement is marked met, missing or uncertain. For "met" it shows the part of your draft that backs it up.
+1. **Dashboard**: all your assignments with deadline, progress bar, what is missing and the next action. Everything is saved on your computer.
+2. **Add an assignment**: title, optional course and deadline, then upload or paste the brief (PDF, Word .docx or TXT). The assignment is saved even if the AI is down.
+3. **Checklist**: Markr lists the requirements. Under each one it shows the sentence of the brief it came from. You can tick "I checked this myself" for things only you can verify (file format, how to submit).
+4. **Check a draft** (PDF, .docx, TXT or pasted): each requirement is marked met, missing or uncertain. For "met" it shows the part of your draft that backs it up. Every check is kept in **History**, so you can see your progress across drafts.
 
-The AI suggests the requirements and the verdicts, but plain code checks them. A requirement is dropped if its quote isn't really in the brief. A "met" becomes "uncertain" if its evidence isn't really in the draft. Word and page counts are done by code, never by the AI.
+The AI suggests the requirements and the verdicts, but plain code checks them. A requirement is dropped if its quote isn't really in the brief. A "met" becomes "uncertain" if its evidence isn't really in the draft. Word and page counts are done by code, never by the AI. Progress, deadlines and the next action are also plain code.
 
 ## 2. Users and value proposition
 
@@ -27,7 +27,7 @@ You need Python 3.11 or newer and a Gemini API key (free from Google AI Studio).
 4. Copy `.env.example` to `.env` and paste your key after `GEMINI_API_KEY=`
 5. `streamlit run app.py`
 
-The app opens in your browser at `localhost:8501`. To check the code without an API key: `python test_validate.py`.
+The app opens in your browser at `localhost:8501`. To check the code without an API key: `python run_tests.py`.
 
 ## 4. Architecture
 
@@ -37,7 +37,7 @@ See `docs/architecture.md`.
 
 - Model: `gemini-3.5-flash-lite`, set in `.env` (`MARKR_MODEL_SMALL`), called over plain HTTP in `markr/llm.py`.
 - Prompts: `prompts/extract_requirements_v2.txt` and `prompts/check_draft_v1.txt`.
-- If a call fails (429, 5xx, timeout), Markr waits and tries again up to 3 times (45 second timeout each). If it still fails, you get a message on screen.
+- If a call fails (429, 5xx, timeout), Markr waits and tries again up to 3 times (45 second timeout each). The screen shows the attempt number. The worst case is about 2.4 minutes (computed in `markr/llm.py`, `worst_case_seconds`). If it still fails, you get a message on screen and your assignment stays saved.
 
 ## 6. Evaluation
 
@@ -48,10 +48,12 @@ Only the small M2 experiment exists so far: `results/m2_results.md`. It used 10 
 - The AI can skip requirements. The quote check catches invented requirements, not missing ones.
 - A "met" only proves that the quoted text exists in the draft, not that it really satisfies the rule.
 - File format, submission method and deadlines can't be seen in the draft text, so they stay "uncertain".
-- Scanned PDFs have no text to read. Paste the text instead.
+- Scanned PDFs have no text to read. Paste the text instead. Damaged, password-protected and old `.doc` files give a clear message.
+- Page counts are only measured for PDFs. For Word files only the word count is measured.
 - The free Gemini tier can be slow or fail (429, 503). Earlier tests had a 31 s median and a 186 s worst latency, longer than the 45 s timeout.
 - Your brief and draft are sent to Google. Only use text you are allowed to share, and check Google's free-tier data terms.
-- Nothing is saved: results disappear when you reload the page.
+- Data is stored in `data/markr.db` on your computer (git-ignored): the brief text, the checklist, and for each check the file name, counts and evidence quotes. The full draft text is not stored. Delete an assignment to remove everything saved for it.
+- The page loads its fonts (Inter, Source Serif 4) from Google Fonts, so your browser contacts Google for that.
 
 ## 8. Business case
 

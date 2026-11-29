@@ -14,8 +14,8 @@ def parse_json_list(text):
     return json.loads(text[start:end + 1])
 
 
-def extract_requirements(brief):
+def extract_requirements(brief, on_attempt=None):
     system = PROMPT.read_text(encoding="utf-8")
-    text = ask_gemini(system, brief)
+    text = ask_gemini(system, brief, on_attempt=on_attempt)
     items = parse_json_list(text)
     return validate_requirements(items, brief)

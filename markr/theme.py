@@ -1,6 +1,7 @@
 import html
 
-STATUS_TEXT = {"met": "Met", "missing": "Missing", "uncertain": "Uncertain"}
+STATUS_TEXT = {"met": "Met", "missing": "Missing", "uncertain": "Uncertain",
+               "manual": "Checked by you", "unchecked": "Not checked yet"}
 
 LIGHT = {
     "ink": "#1c1c1c", "muted": "#6b665d", "line": "#e3ddd2", "paper": "#faf8f4",
@@ -48,7 +49,7 @@ header[data-testid="stHeader"] { background: transparent; }
 .mk-brand { font-family: 'Source Serif 4', Georgia, serif; font-size: 3.2rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; color: var(--ink); }
 .mk-brand::after { content: ""; display: block; width: 48px; height: 3px; background: var(--gold); margin-top: 0.9rem; }
 .mk-tagline { color: var(--muted); font-size: 1.05rem; margin: 1.1rem 0 1.6rem; line-height: 1.5; }
-.mk-note { border-left: 3px solid var(--gold); background: var(--panel); padding: 0.85rem 1.1rem; color: var(--muted); font-size: 0.88rem; line-height: 1.55; margin-bottom: 3rem; }
+.mk-note { border-left: 3px solid var(--gold); background: var(--panel); padding: 0.85rem 1.1rem; color: var(--muted); font-size: 0.88rem; line-height: 1.55; margin-bottom: 1.6rem; }
 
 .mk-eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem; font-weight: 600; color: var(--muted); margin-top: 2.5rem; }
 .mk-h2 { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.7rem; font-weight: 600; letter-spacing: -0.01em; margin: 0.2rem 0 1rem; color: var(--ink); }
@@ -67,6 +68,35 @@ header[data-testid="stHeader"] { background: transparent; }
 .mk-stats { display: flex; flex-wrap: wrap; gap: 2.2rem; padding: 1.3rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0.5rem 0 1.4rem; }
 .mk-stat-n { font-family: 'Source Serif 4', Georgia, serif; font-size: 2.1rem; font-weight: 600; line-height: 1; color: var(--ink); }
 .mk-stat-l { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-top: 0.35rem; }
+
+[data-baseweb="tab"] p { color: var(--muted); font-weight: 500; }
+[data-baseweb="tab"][aria-selected="true"] p { color: var(--ink); }
+[data-baseweb="tab-highlight"] { background: var(--gold) !important; }
+[data-baseweb="tab-border"] { background: var(--line) !important; }
+[data-testid="stVerticalBlockBorderWrapper"] { border-color: var(--line) !important; border-radius: 2px; background: var(--field); }
+[data-testid="stCheckbox"] p, [data-testid="stDateInput"] label p, [data-testid="stTextInput"] label p { color: var(--ink); }
+[data-testid="stTextInput"] input, [data-testid="stDateInput"] input { background: var(--field); color: var(--ink); }
+[data-testid="stExpander"] { border-color: var(--line); background: var(--field); }
+[data-testid="stExpander"] summary p { color: var(--ink); }
+
+.mk-brand-sm { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+.mk-steps { display: flex; gap: 0.6rem; margin: 0.6rem 0 1.6rem; flex-wrap: wrap; }
+.mk-step { flex: 1 1 180px; border: 1px solid var(--line); background: var(--panel); padding: 0.7rem 0.9rem; border-radius: 2px; }
+.mk-step b { display: block; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 0.15rem; }
+.mk-step span { font-size: 0.86rem; color: var(--ink); line-height: 1.4; }
+.mk-card-title { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.25rem; font-weight: 600; margin: 0; color: var(--ink); }
+.mk-card-course { color: var(--muted); font-size: 0.82rem; margin: 0.1rem 0 0.5rem; }
+.mk-pill { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.15rem 0.55rem; border: 1px solid currentColor; border-radius: 2px; }
+.mk-pill.none, .mk-pill.ok { color: var(--muted); }
+.mk-pill.soon { color: var(--uncertain); }
+.mk-pill.urgent, .mk-pill.overdue { color: var(--missing); }
+.mk-bar { height: 6px; background: var(--line); border-radius: 1px; margin: 0.7rem 0 0.4rem; overflow: hidden; }
+.mk-bar > div { height: 100%; background: var(--met); }
+.mk-counts { color: var(--muted); font-size: 0.8rem; }
+.mk-next { margin-top: 0.55rem; font-size: 0.92rem; color: var(--ink); }
+.mk-next b { color: var(--gold); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.12em; margin-right: 0.5rem; }
+.mk-manual { color: var(--met); }
+.mk-unchecked { color: var(--muted); }
 
 .mk-met { color: var(--met); }
 .mk-missing { color: var(--missing); }
@@ -117,3 +147,31 @@ def stats_html(words, pages, counts):
         color = f" mk-{cls}" if cls else ""
         cells += f'<div><div class="mk-stat-n{color}">{n}</div><div class="mk-stat-l">{label}</div></div>'
     return f'<div class="mk-stats">{cells}</div>'
+
+
+def steps_html(active=None):
+    items = [("Step 1", "Add the brief", "PDF, Word or pasted text"),
+             ("Step 2", "Review the checklist", "Every rule quotes the brief"),
+             ("Step 3", "Check your draft", "PDF, Word or pasted text, as often as you like")]
+    cells = "".join(f'<div class="mk-step"><b>{a}</b><span><strong>{esc(t)}</strong><br>{esc(d)}</span></div>'
+                    for a, t, d in items)
+    return f'<div class="mk-steps">{cells}</div>'
+
+
+def deadline_pill(label, level):
+    return f'<span class="mk-pill {level}">{esc(label)}</span>'
+
+
+def card_html(a, summary, deadline_label, level, action):
+    c = summary["counts"]
+    if summary["total"]:
+        counts = (f'{summary["done"]} of {summary["total"]} done &middot; {c["missing"]} missing '
+                  f'&middot; {c["uncertain"]} uncertain &middot; {c["unchecked"]} not checked')
+    else:
+        counts = "No checklist yet"
+    course = f'<div class="mk-card-course">{esc(a["course"])}</div>' if a["course"] else '<div class="mk-card-course"></div>'
+    return (f'<div class="mk-card-title">{esc(a["title"])}</div>{course}'
+            f'{deadline_pill(deadline_label, level)}'
+            f'<div class="mk-bar"><div style="width:{summary["percent"]}%"></div></div>'
+            f'<div class="mk-counts">{counts}</div>'
+            f'<div class="mk-next"><b>Next</b>{esc(action)}</div>')
