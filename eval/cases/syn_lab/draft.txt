@@ -1,0 +1,15 @@
+Aim
+To determine the concentration of a hydrochloric acid solution by titrating it against a standard sodium hydroxide solution.
+
+Method
+25.0 mL of the acid was pipetted into a conical flask and two drops of phenolphthalein were added. The standard 0.100 mol/L NaOH solution was added from a burette until the pink colour stayed for 30 seconds. The titration was repeated three times.
+
+Results
+Trial 1: initial reading 0.40 mL, final reading 22.90 mL, titre 22.50 mL
+Trial 2: initial reading 0.20 mL, final reading 22.60 mL, titre 22.40 mL
+Trial 3: initial reading 0.10 mL, final reading 22.55 mL, titre 22.45 mL
+Mean titre: 22.45 mL
+Concentration of the acid: 0.0898 mol/L
+
+Conclusion
+The acid concentration is 0.0898 mol/L, which is close to the nominal 0.09 mol/L on the bottle.

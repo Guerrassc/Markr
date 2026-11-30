@@ -1,0 +1,2238 @@
+{
+ "config": {
+  "name": "m3_baseline",
+  "note": "M3 state: small model, extraction prompt v2, check prompt v1",
+  "model_env": "MARKR_MODEL_SMALL",
+  "extract_prompt": "prompts/extract_requirements_v2.txt",
+  "check_prompt": "prompts/check_draft_v1.txt"
+ },
+ "model": "gemini-3.5-flash-lite",
+ "summary": {
+  "cases": 30,
+  "failed_cases": 1,
+  "recall_all": 0.798,
+  "n_all": 29,
+  "recall_real": 0.717,
+  "n_real": 19,
+  "recall_synthetic": 0.952,
+  "n_synthetic": 10,
+  "verdicts_scored": 39,
+  "verdicts_not_extracted": 0,
+  "verdict_accuracy": 0.821,
+  "false_met": 3,
+  "false_met_rate": 0.077,
+  "items_per_brief": 5.3,
+  "dropped_by_quote_check": 1,
+  "downgraded_by_evidence_check": 0,
+  "median_call_seconds": 0.9,
+  "worst_call_seconds": 9.0,
+  "retries": 2,
+  "input_tokens_per_case": 616,
+  "output_tokens_per_case": 320,
+  "cost_usd_per_case": 0.00098
+ },
+ "failures": [
+  {
+   "case": "syn_email",
+   "kind": "requirement missed",
+   "missed": [
+    [
+     "qr"
+    ]
+   ],
+   "input": "Hi all, quick reminder about the poster for the research methods module. A1 portrait, one per pair, bring it printed to the session on 19 November. Put your names and student IDs at the bottom. No more than 300 words of text. A QR code to your data is a bonus. Please don't email it to me, I won't accept digital copies.",
+   "output": [
+    "The poster size must be A1 portrait.",
+    "The poster must be completed as one per pair.",
+    "The poster must be brought printed to the session on 19 November.",
+    "Put your names and student IDs at the bottom.",
+    "The text must be no more than 300 words.",
+    "Do not email digital copies of the poster."
+   ]
+  },
+  {
+   "case": "syn_essay",
+   "kind": "wrong verdict",
+   "keys": [
+    "6",
+    "source"
+   ],
+   "expected": "missing",
+   "got": "met",
+   "evidence": "(Taylor, 1954)",
+   "input": "The alliance system and the outbreak of the First World War\n\nBy 1914 Europe was divided into two armed camps. The Triple Alliance of Germany, Austria-Hungary and Italy dated from 1882, and it was meant to protect its members from France and Russia (Taylor, 1954). Against it, France and Russia signed their own alliance in the 1890s, and Britain moved closer to both through the Entente Cordiale of 1904 and the agreement with Russia in 1907. The result was the Triple Entente. In this essay I argue that the alliance system did not cause the war on its own, but turned a regional crisis in the Balkans into a continental war, because it removed the room for states to stay out of a conflict.\n\nThe first effect of the alliances was to link the fate of every great power to the decisions of the weakest and most reckless ally. After the assassination of Archduke Franz Ferdinand in Sarajevo on 28 June 1914, Austria-Hungary wanted to punish Serbia. It did not act alone. Germany gave Vienna unconditional support in early July, often called the blank cheque, because Berlin feared that Austria-Hungary, its only reliable partner, would otherwise be lost (Fromkin, 2004). Austria-Hungary could therefore take a hard line towards Serbia, knowing that it had a powerful backer.\n\nThe second effect worked on the other side. Russia saw itself as the protector of Serbia and of the Slavic peoples of the Balkans, and its leaders were unwilling to accept another humiliation after the Bosnian crisis of 1908."
+  },
+  {
+   "case": "syn_haskell",
+   "kind": "requirement missed",
+   "missed": [
+    [
+     "60%",
+     "correct"
+    ]
+   ],
+   "input": "Assignment 2 (Haskell). Implement the functions in Assignment2.hs. Do not change the function signatures. No external packages besides base. Submit Assignment2.hs only, no zip. Deadline: 1 December 2026, 23:59. Add a short comment above each function explaining your approach. Marks: 60% correctness (hidden tests), 20% style, 20% comments.",
+   "output": [
+    "Implement the functions in Assignment2.hs.",
+    "Do not change the function signatures.",
+    "Use no external packages besides base.",
+    "Submit Assignment2.hs only, no zip.",
+    "Meet the deadline of 1 December 2026, 23:59.",
+    "Add a short comment above each function explaining your approach."
+   ]
+  },
+  {
+   "case": "syn_lab",
+   "kind": "wrong verdict",
+   "keys": [
+    "unit"
+   ],
+   "expected": "met",
+   "got": "missing",
+   "evidence": "",
+   "input": "Aim\nTo determine the concentration of a hydrochloric acid solution by titrating it against a standard sodium hydroxide solution.\n\nMethod\n25.0 mL of the acid was pipetted into a conical flask and two drops of phenolphthalein were added. The standard 0.100 mol/L NaOH solution was added from a burette until the pink colour stayed for 30 seconds. The titration was repeated three times.\n\nResults\nTrial 1: initial reading 0.40 mL, final reading 22.90 mL, titre 22.50 mL\nTrial 2: initial reading 0.20 mL, final reading 22.60 mL, titre 22.40 mL\nTrial 3: initial reading 0.10 mL, final reading 22.55 mL, titre 22.45 mL\nMean titre: 22.45 mL\nConcentration of the acid: 0.0898 mol/L\n\nConclusion\nThe acid concentration is 0.0898 mol/L, which is close to the nominal 0.09 mol/L on the bottle.\n"
+  },
+  {
+   "case": "syn_presentation",
+   "kind": "requirement missed",
+   "missed": [
+    [
+     "40%",
+     "content"
+    ]
+   ],
+   "input": "Group presentation: 10 minutes plus 5 minutes of questions. Every member must speak. Slides: maximum 12, uploaded as PDF the day before. Topic chosen from the Moodle list and registered by 7 November. Marking: content 40%, delivery 30%, slides 20%, teamwork 10%.",
+   "output": [
+    "The presentation length must be 10 minutes plus 5 minutes of questions.",
+    "Every member must speak during the presentation.",
+    "The slides must be a maximum of 12.",
+    "The slides must be uploaded as PDF the day before.",
+    "The topic must be chosen from the Moodle list and registered by 7 November."
+   ]
+  },
+  {
+   "case": "bss_ex01",
+   "kind": "wrong verdict",
+   "keys": [
+    "what academic disciplines"
+   ],
+   "expected": "missing",
+   "got": "met",
+   "evidence": "[withheld: private course material]",
+   "input": "[withheld: private course material]"
+  },
+  {
+   "case": "bss_ex01",
+   "kind": "wrong verdict",
+   "keys": [
+    "each of the following formal goals"
+   ],
+   "expected": "missing",
+   "got": "met",
+   "evidence": "[withheld: private course material]",
+   "input": "[withheld: private course material]"
+  },
+  {
+   "case": "bss_ex02",
+   "kind": "call failed",
+   "detail": "extraction: Expecting ',' delimiter: line 4 column 122 (char 267)"
+  },
+  {
+   "case": "bss_ex04b_bpmn",
+   "kind": "requirement missed",
+   "missed": [
+    [
+     "modeled in a sub-process"
+    ]
+   ],
+   "input": "[withheld: private course material]",
+   "output": [
+    "[withheld: private course material]",
+    "[withheld: private course material]"
+   ]
+  },
+  {
+   "case": "bss_ex05_bpmn",
+   "kind": "requirement missed",
+   "missed": [
+    [
+     "only confirmed if the product is in stock"
+    ],
+    [
+     "needs to be manufactured"
+    ],
+    [
+     "data objects as input or output"
+    ],
+    [
+     "resource perspective"
+    ],
+    [
+     "enhance the private process"
+    ],
+    [
+     "use message flows"
+    ]
+   ],
+   "input": "[withheld: private course material]",
+   "output": []
+  },
+  {
+   "case": "bss_ex06_bi",
+   "kind": "wrong verdict",
+   "keys": [
+    "chapter 6.2 and 6.3"
+   ],
+   "expected": "uncertain",
+   "got": "missing",
+   "evidence": "[withheld: private course material]",
+   "input": "[withheld: private course material]"
+  },
+  {
+   "case": "bss_ex07_scm_crm",
+   "kind": "wrong verdict",
+   "keys": [
+    "chapter 9.2"
+   ],
+   "expected": "uncertain",
+   "got": "missing",
+   "evidence": "[withheld: private course material]",
+   "input": "[withheld: private course material]"
+  },
+  {
+   "case": "bss_ex07_scm_crm",
+   "kind": "wrong verdict",
+   "keys": [
+    "chapter 9.3"
+   ],
+   "expected": "uncertain",
+   "got": "missing",
+   "evidence": "[withheld: private course material]",
+   "input": "[withheld: private course material]"
+  },
+  {
+   "case": "it_ex03",
+   "kind": "requirement missed",
+   "missed": [
+    [
+     "encrypt 24"
+    ],
+    [
+     "e = 59"
+    ],
+    [
+     "ciphertext 32"
+    ],
+    [
+     "n = 55"
+    ],
+    [
+     "write a program"
+    ]
+   ],
+   "input": "[withheld: private course material]",
+   "output": []
+  },
+  {
+   "case": "it_ex04",
+   "kind": "requirement missed",
+   "missed": [
+    [
+     "choose the one model"
+    ],
+    [
+     "briefly justify"
+    ],
+    [
+     "how many users have the same salt"
+    ],
+    [
+     "preferred salt length"
+    ],
+    [
+     "which security dilemmas"
+    ],
+    [
+     "number of passwords contained in the class"
+    ],
+    [
+     "for each form of passwords"
+    ],
+    [
+     "total number of passwords"
+    ],
+    [
+     "percentage of passwords"
+    ],
+    [
+     "good or bad"
+    ],
+    [
+     "filter table t"
+    ],
+    [
+     "kirchberg"
+    ],
+    [
+     "hash function h3"
+    ]
+   ],
+   "input": "[withheld: private course material]",
+   "output": []
+  },
+  {
+   "case": "it_ex07_firewalls",
+   "kind": "requirement missed",
+   "missed": [
+    [
+     "what types of information could be used"
+    ],
+    [
+     "reconcile these conflicting demands"
+    ],
+    [
+     "which of the inbound rules"
+    ],
+    [
+     "what would you do to fix them"
+    ],
+    [
+     "access facebook"
+    ],
+    [
+     "blocked from the internet entirely"
+    ],
+    [
+     "allow all icmp messages"
+    ],
+    [
+     "messages to depaul"
+    ]
+   ],
+   "input": "[withheld: private course material]",
+   "output": [
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]"
+   ]
+  },
+  {
+   "case": "os2_lab01_paging",
+   "kind": "requirement missed",
+   "missed": [
+    [
+     "optimal replacement"
+    ],
+    [
+     "lru"
+    ]
+   ],
+   "input": "[withheld: private course material]",
+   "output": [
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]"
+   ]
+  },
+  {
+   "case": "os2_lab02_threads",
+   "kind": "requirement missed",
+   "missed": [
+    [
+     "different column"
+    ]
+   ],
+   "input": "[withheld: private course material]",
+   "output": [
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]"
+   ]
+  },
+  {
+   "case": "os2_lab03_threads",
+   "kind": "requirement missed",
+   "missed": [
+    [
+     "thread pool"
+    ]
+   ],
+   "input": "[withheld: private course material]",
+   "output": [
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]"
+   ]
+  },
+  {
+   "case": "os2_lab04_scheduling",
+   "kind": "requirement missed",
+   "missed": [
+    [
+     "10ms time slice"
+    ],
+    [
+     "the older process"
+    ],
+    [
+     "zero time"
+    ],
+    [
+     "smaller priority number"
+    ]
+   ],
+   "input": "[withheld: private course material]",
+   "output": [
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]"
+   ]
+  },
+  {
+   "case": "uml_project",
+   "kind": "requirement missed",
+   "missed": [
+    [
+     "easy to maintain and extend"
+    ],
+    [
+     "correct notation"
+    ],
+    [
+     "explain your implementation"
+    ],
+    [
+     "register your team"
+    ]
+   ],
+   "input": "[withheld: private course material]",
+   "output": [
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]"
+   ]
+  }
+ ],
+ "records": [
+  {
+   "case": "syn_email",
+   "source": "synthetic",
+   "failed": null,
+   "private": false,
+   "items": [
+    {
+     "requirement": "The poster size must be A1 portrait.",
+     "source_quote": "A1 portrait, one per pair, bring it printed to the session on 19 November."
+    },
+    {
+     "requirement": "The poster must be completed as one per pair.",
+     "source_quote": "A1 portrait, one per pair, bring it printed to the session on 19 November."
+    },
+    {
+     "requirement": "The poster must be brought printed to the session on 19 November.",
+     "source_quote": "A1 portrait, one per pair, bring it printed to the session on 19 November."
+    },
+    {
+     "requirement": "Put your names and student IDs at the bottom.",
+     "source_quote": "Put your names and student IDs at the bottom."
+    },
+    {
+     "requirement": "The text must be no more than 300 words.",
+     "source_quote": "No more than 300 words of text."
+    },
+    {
+     "requirement": "Do not email digital copies of the poster.",
+     "source_quote": "Please don't email it to me, I won't accept digital copies."
+    }
+   ],
+   "dropped": 0,
+   "found": 6,
+   "labelled": 7,
+   "recall": 0.8571428571428571,
+   "missed": [
+    [
+     "qr"
+    ]
+   ],
+   "brief_excerpt": "Hi all, quick reminder about the poster for the research methods module. A1 portrait, one per pair, bring it printed to the session on 19 November. Put your names and student IDs at the bottom. No more than 300 words of text. A QR code to your data is a bonus. Please don't email it to me, I won't accept digital copies.",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 1.030599594116211,
+    "input_tokens": 209,
+    "output_tokens": 287
+   }
+  },
+  {
+   "case": "syn_essay",
+   "source": "synthetic",
+   "failed": null,
+   "private": false,
+   "items": [
+    {
+     "requirement": "Write an essay with a length of 1500 words (+/-10%).",
+     "source_quote": "Write a 1500-word essay (+/-10%) on one cause of the First World War."
+    },
+    {
+     "requirement": "Submit the essay as a PDF file via Moodle.",
+     "source_quote": "Submit as PDF via Moodle by Friday 14 November, 23:59."
+    },
+    {
+     "requirement": "Submit the essay by Friday 14 November, 23:59.",
+     "source_quote": "Submit as PDF via Moodle by Friday 14 November, 23:59."
+    },
+    {
+     "requirement": "Use Harvard referencing for the essay.",
+     "source_quote": "Use Harvard referencing with at least 6 academic sources."
+    },
+    {
+     "requirement": "Include at least 6 academic sources.",
+     "source_quote": "Use Harvard referencing with at least 6 academic sources."
+    },
+    {
+     "requirement": "Include a title page with your student ID.",
+     "source_quote": "Include a title page with your student ID."
+    },
+    {
+     "requirement": "Late work loses 10% per day.",
+     "source_quote": "Late work loses 10% per day."
+    }
+   ],
+   "dropped": 0,
+   "found": 7,
+   "labelled": 7,
+   "recall": 1.0,
+   "missed": [],
+   "brief_excerpt": "HIST201 Essay. Write a 1500-word essay (+/-10%) on one cause of the First World War. Submit as PDF via Moodle by Friday 14 November, 23:59. Use Harvard referencing with at least 6 academic sources. Include a title page with your student ID. Late work loses 10% per day.",
+   "downgraded": 0,
+   "draft_excerpt": "The alliance system and the outbreak of the First World War\n\nBy 1914 Europe was divided into two armed camps. The Triple Alliance of Germany, Austria-Hungary and Italy dated from 1882, and it was meant to protect its members from France and Russia (Taylor, 1954). Against it, France and Russia signed their own alliance in the 1890s, and Britain moved closer to both through the Entente Cordiale of 1904 and the agreement with Russia in 1907. The result was the Triple Entente. In this essay I argue that the alliance system did not cause the war on its own, but turned a regional crisis in the Balkans into a continental war, because it removed the room for states to stay out of a conflict.\n\nThe first effect of the alliances was to link the fate of every great power to the decisions of the weakest and most reckless ally. After the assassination of Archduke Franz Ferdinand in Sarajevo on 28 June 1914, Austria-Hungary wanted to punish Serbia. It did not act alone. Germany gave Vienna unconditional support in early July, often called the blank cheque, because Berlin feared that Austria-Hungary, its only reliable partner, would otherwise be lost (Fromkin, 2004). Austria-Hungary could therefore take a hard line towards Serbia, knowing that it had a powerful backer.\n\nThe second effect worked on the other side. Russia saw itself as the protector of Serbia and of the Slavic peoples of the Balkans, and its leaders were unwilling to accept another humiliation after the Bosnian crisis of 1908.",
+   "verdicts": [
+    {
+     "keys": [
+      "1500",
+      "word"
+     ],
+     "expected": "missing",
+     "got": "missing",
+     "evidence": "",
+     "requirement": "Write an essay with a length of 1500 words (+/-10%)."
+    },
+    {
+     "keys": [
+      "pdf"
+     ],
+     "expected": "uncertain",
+     "got": "uncertain",
+     "evidence": "",
+     "requirement": "Submit the essay as a PDF file via Moodle."
+    },
+    {
+     "keys": [
+      "14 november"
+     ],
+     "expected": "uncertain",
+     "got": "uncertain",
+     "evidence": "",
+     "requirement": "Submit the essay as a PDF file via Moodle."
+    },
+    {
+     "keys": [
+      "harvard"
+     ],
+     "expected": "met",
+     "got": "met",
+     "evidence": "(Taylor, 1954)",
+     "requirement": "Use Harvard referencing for the essay."
+    },
+    {
+     "keys": [
+      "6",
+      "source"
+     ],
+     "expected": "missing",
+     "got": "met",
+     "evidence": "(Taylor, 1954)",
+     "requirement": "Use Harvard referencing for the essay."
+    },
+    {
+     "keys": [
+      "title page"
+     ],
+     "expected": "missing",
+     "got": "missing",
+     "evidence": "",
+     "requirement": "Include a title page with your student ID."
+    },
+    {
+     "keys": [
+      "late",
+      "10%"
+     ],
+     "expected": "uncertain",
+     "got": "uncertain",
+     "evidence": "",
+     "requirement": "Late work loses 10% per day."
+    }
+   ],
+   "stats": {
+    "calls": 2,
+    "tries": 2,
+    "seconds": 2.3986806869506836,
+    "input_tokens": 1401,
+    "output_tokens": 536
+   }
+  },
+  {
+   "case": "syn_french",
+   "source": "synthetic",
+   "failed": null,
+   "private": false,
+   "items": [
+    {
+     "requirement": "Le travail doit être réalisé en groupe.",
+     "source_quote": "Travail de groupe - Marketing."
+    },
+    {
+     "requirement": "Le rapport doit faire 8 pages maximum, annexes exclues.",
+     "source_quote": "Rapport de 8 pages maximum (annexes exclues), police Arial 11, interligne 1,5."
+    },
+    {
+     "requirement": "La police du rapport doit être Arial 11.",
+     "source_quote": "Rapport de 8 pages maximum (annexes exclues), police Arial 11, interligne 1,5."
+    },
+    {
+     "requirement": "L'interligne du rapport doit être de 1,5.",
+     "source_quote": "Rapport de 8 pages maximum (annexes exclues), police Arial 11, interligne 1,5."
+    },
+    {
+     "requirement": "Le travail doit être remis sur Moodle avant le vendredi 21 novembre a 17h.",
+     "source_quote": "Remise sur Moodle avant le vendredi 21 novembre a 17h."
+    },
+    {
+     "requirement": "Chaque groupe doit citer au moins 5 sources au format APA.",
+     "source_quote": "Chaque groupe doit citer au moins 5 sources au format APA."
+    },
+    {
+     "requirement": "Un rapport hors delai ne sera pas corrige.",
+     "source_quote": "Un rapport hors delai ne sera pas corrige."
+    }
+   ],
+   "dropped": 0,
+   "found": 6,
+   "labelled": 6,
+   "recall": 1.0,
+   "missed": [],
+   "brief_excerpt": "Travail de groupe - Marketing. Rapport de 8 pages maximum (annexes exclues), police Arial 11, interligne 1,5. Remise sur Moodle avant le vendredi 21 novembre a 17h. Chaque groupe doit citer au moins 5 sources au format APA. Un rapport hors delai ne sera pas corrige.",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 1.1170768737792969,
+    "input_tokens": 201,
+    "output_tokens": 365
+   }
+  },
+  {
+   "case": "syn_haskell",
+   "source": "synthetic",
+   "failed": null,
+   "private": false,
+   "items": [
+    {
+     "requirement": "Implement the functions in Assignment2.hs.",
+     "source_quote": "Implement the functions in Assignment2.hs."
+    },
+    {
+     "requirement": "Do not change the function signatures.",
+     "source_quote": "Do not change the function signatures."
+    },
+    {
+     "requirement": "Use no external packages besides base.",
+     "source_quote": "No external packages besides base."
+    },
+    {
+     "requirement": "Submit Assignment2.hs only, no zip.",
+     "source_quote": "Submit Assignment2.hs only, no zip."
+    },
+    {
+     "requirement": "Meet the deadline of 1 December 2026, 23:59.",
+     "source_quote": "Deadline: 1 December 2026, 23:59."
+    },
+    {
+     "requirement": "Add a short comment above each function explaining your approach.",
+     "source_quote": "Add a short comment above each function explaining your approach."
+    }
+   ],
+   "dropped": 0,
+   "found": 5,
+   "labelled": 6,
+   "recall": 0.8333333333333334,
+   "missed": [
+    [
+     "60%",
+     "correct"
+    ]
+   ],
+   "brief_excerpt": "Assignment 2 (Haskell). Implement the functions in Assignment2.hs. Do not change the function signatures. No external packages besides base. Submit Assignment2.hs only, no zip. Deadline: 1 December 2026, 23:59. Add a short comment above each function explaining your approach. Marks: 60% correctness (hidden tests), 20% style, 20% comments.",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 0.8042819499969482,
+    "input_tokens": 218,
+    "output_tokens": 248
+   }
+  },
+  {
+   "case": "syn_lab",
+   "source": "synthetic",
+   "failed": null,
+   "private": false,
+   "items": [
+    {
+     "requirement": "Complete the lab report in groups of 2.",
+     "source_quote": "Groups of 2."
+    },
+    {
+     "requirement": "Keep the report to a maximum of 6 pages excluding the appendix.",
+     "source_quote": "Report max 6 pages excluding appendix."
+    },
+    {
+     "requirement": "Include the required sections: Aim, Method, Results table, Error analysis, Conclusion.",
+     "source_quote": "Required sections: Aim, Method, Results table, Error analysis, Conclusion."
+    },
+    {
+     "requirement": "Submit one file per group named LAB3_surname1_surname2.pdf.",
+     "source_quote": "Submit one file per group named LAB3_surname1_surname2.pdf."
+    },
+    {
+     "requirement": "Submit by the deadline on Monday 24 November, 12:00.",
+     "source_quote": "Deadline Monday 24 November, 12:00."
+    },
+    {
+     "requirement": "Include units and uncertainties in the results.",
+     "source_quote": "Results must include units and uncertainties."
+    }
+   ],
+   "dropped": 0,
+   "found": 7,
+   "labelled": 7,
+   "recall": 1.0,
+   "missed": [],
+   "brief_excerpt": "Lab report: Titration. Groups of 2. Report max 6 pages excluding appendix. Required sections: Aim, Method, Results table, Error analysis, Conclusion. Submit one file per group named LAB3_surname1_surname2.pdf. Deadline Monday 24 November, 12:00. Results must include units and uncertainties.",
+   "downgraded": 0,
+   "draft_excerpt": "Aim\nTo determine the concentration of a hydrochloric acid solution by titrating it against a standard sodium hydroxide solution.\n\nMethod\n25.0 mL of the acid was pipetted into a conical flask and two drops of phenolphthalein were added. The standard 0.100 mol/L NaOH solution was added from a burette until the pink colour stayed for 30 seconds. The titration was repeated three times.\n\nResults\nTrial 1: initial reading 0.40 mL, final reading 22.90 mL, titre 22.50 mL\nTrial 2: initial reading 0.20 mL, final reading 22.60 mL, titre 22.40 mL\nTrial 3: initial reading 0.10 mL, final reading 22.55 mL, titre 22.45 mL\nMean titre: 22.45 mL\nConcentration of the acid: 0.0898 mol/L\n\nConclusion\nThe acid concentration is 0.0898 mol/L, which is close to the nominal 0.09 mol/L on the bottle.\n",
+   "verdicts": [
+    {
+     "keys": [
+      "error analysis"
+     ],
+     "expected": "missing",
+     "got": "missing",
+     "evidence": "",
+     "requirement": "Include the required sections: Aim, Method, Results table, Error analysis, Conclusion."
+    },
+    {
+     "keys": [
+      "unit"
+     ],
+     "expected": "met",
+     "got": "missing",
+     "evidence": "",
+     "requirement": "Include units and uncertainties in the results."
+    },
+    {
+     "keys": [
+      "uncertaint"
+     ],
+     "expected": "missing",
+     "got": "missing",
+     "evidence": "",
+     "requirement": "Include units and uncertainties in the results."
+    },
+    {
+     "keys": [
+      "6",
+      "page"
+     ],
+     "expected": "uncertain",
+     "got": "uncertain",
+     "evidence": "",
+     "requirement": "Keep the report to a maximum of 6 pages excluding the appendix."
+    },
+    {
+     "keys": [
+      "lab3"
+     ],
+     "expected": "uncertain",
+     "got": "uncertain",
+     "evidence": "",
+     "requirement": "Submit one file per group named LAB3_surname1_surname2.pdf."
+    },
+    {
+     "keys": [
+      "24 november"
+     ],
+     "expected": "uncertain",
+     "got": "uncertain",
+     "evidence": "",
+     "requirement": "Submit by the deadline on Monday 24 November, 12:00."
+    },
+    {
+     "keys": [
+      "group",
+      "2"
+     ],
+     "expected": "uncertain",
+     "got": "uncertain",
+     "evidence": "",
+     "requirement": "Complete the lab report in groups of 2."
+    }
+   ],
+   "stats": {
+    "calls": 2,
+    "tries": 2,
+    "seconds": 1.9966847896575928,
+    "input_tokens": 754,
+    "output_tokens": 444
+   }
+  },
+  {
+   "case": "syn_presentation",
+   "source": "synthetic",
+   "failed": null,
+   "private": false,
+   "items": [
+    {
+     "requirement": "The presentation length must be 10 minutes plus 5 minutes of questions.",
+     "source_quote": "Group presentation: 10 minutes plus 5 minutes of questions."
+    },
+    {
+     "requirement": "Every member must speak during the presentation.",
+     "source_quote": "Every member must speak."
+    },
+    {
+     "requirement": "The slides must be a maximum of 12.",
+     "source_quote": "Slides: maximum 12, uploaded as PDF the day before."
+    },
+    {
+     "requirement": "The slides must be uploaded as PDF the day before.",
+     "source_quote": "Slides: maximum 12, uploaded as PDF the day before."
+    },
+    {
+     "requirement": "The topic must be chosen from the Moodle list and registered by 7 November.",
+     "source_quote": "Topic chosen from the Moodle list and registered by 7 November."
+    }
+   ],
+   "dropped": 0,
+   "found": 5,
+   "labelled": 6,
+   "recall": 0.8333333333333334,
+   "missed": [
+    [
+     "40%",
+     "content"
+    ]
+   ],
+   "brief_excerpt": "Group presentation: 10 minutes plus 5 minutes of questions. Every member must speak. Slides: maximum 12, uploaded as PDF the day before. Topic chosen from the Moodle list and registered by 7 November. Marking: content 40%, delivery 30%, slides 20%, teamwork 10%.",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 0.8312728404998779,
+    "input_tokens": 196,
+    "output_tokens": 227
+   }
+  },
+  {
+   "case": "syn_problemset",
+   "source": "synthetic",
+   "failed": null,
+   "private": false,
+   "items": [
+    {
+     "requirement": "Solve all 6 problems.",
+     "source_quote": "Problem Set 4. Solve all 6 problems; show your working, answers without working get zero."
+    },
+    {
+     "requirement": "Show your working, as answers without working get zero.",
+     "source_quote": "Problem Set 4. Solve all 6 problems; show your working, answers without working get zero."
+    },
+    {
+     "requirement": "Handwritten scans are accepted if legible, otherwise use LaTeX.",
+     "source_quote": "Handwritten scans are accepted if legible, otherwise use LaTeX."
+    },
+    {
+     "requirement": "Submit as one PDF.",
+     "source_quote": "One PDF."
+    },
+    {
+     "requirement": "Submit by Tuesday 11 November before the lecture (10:00).",
+     "source_quote": "Due Tuesday 11 November before the lecture (10:00)."
+    },
+    {
+     "requirement": "You may discuss with classmates but must write your solutions alone.",
+     "source_quote": "You may discuss with classmates but must write your solutions alone."
+    }
+   ],
+   "dropped": 0,
+   "found": 6,
+   "labelled": 6,
+   "recall": 1.0,
+   "missed": [],
+   "brief_excerpt": "Problem Set 4. Solve all 6 problems; show your working, answers without working get zero. Handwritten scans are accepted if legible, otherwise use LaTeX. One PDF. Due Tuesday 11 November before the lecture (10:00). You may discuss with classmates but must write your solutions alone.",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 0.9645383358001709,
+    "input_tokens": 190,
+    "output_tokens": 272
+   }
+  },
+  {
+   "case": "syn_reflection",
+   "source": "synthetic",
+   "failed": null,
+   "private": false,
+   "items": [
+    {
+     "requirement": "Complete an individual reflection.",
+     "source_quote": "Individual reflection."
+    },
+    {
+     "requirement": "Answer each of the three questions.",
+     "source_quote": "Answer each of the three questions in about 75 words."
+    },
+    {
+     "requirement": "Keep each answer to about 75 words.",
+     "source_quote": "Answer each of the three questions in about 75 words."
+    },
+    {
+     "requirement": "Submit on Moodle as plain text, no attachments.",
+     "source_quote": "Submit on Moodle as plain text, no attachments."
+    },
+    {
+     "requirement": "Be specific by pointing to commits or files.",
+     "source_quote": "Be specific: point to commits or files."
+    },
+    {
+     "requirement": "Submit by the deadline of Sunday 13 December.",
+     "source_quote": "Deadline Sunday 13 December."
+    },
+    {
+     "requirement": "Declare any AI-generated text.",
+     "source_quote": "Any AI-generated text must be declared."
+    }
+   ],
+   "dropped": 0,
+   "found": 5,
+   "labelled": 5,
+   "recall": 1.0,
+   "missed": [],
+   "brief_excerpt": "Individual reflection. Answer each of the three questions in about 75 words. Submit on Moodle as plain text, no attachments. Be specific: point to commits or files. Deadline Sunday 13 December. Any AI-generated text must be declared.",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 0.9343216419219971,
+    "input_tokens": 179,
+    "output_tokens": 268
+   }
+  },
+  {
+   "case": "syn_rubric",
+   "source": "synthetic",
+   "failed": null,
+   "private": false,
+   "items": [
+    {
+     "requirement": "Ensure missing values are handled and documented.",
+     "source_quote": "Data cleaning (20): missing values handled and documented."
+    },
+    {
+     "requirement": "Include at least 3 charts, each with labelled axes.",
+     "source_quote": "Visualisation (20): at least 3 charts, each with labelled axes."
+    },
+    {
+     "requirement": "Ensure conclusions are supported by the data.",
+     "source_quote": "Interpretation (30): conclusions supported by the data."
+    },
+    {
+     "requirement": "Ensure the code runs end to end from the README.",
+     "source_quote": "Code quality (20): runs end to end from the README."
+    },
+    {
+     "requirement": "Keep the presentation to a maximum of 8 pages.",
+     "source_quote": "Presentation (10): max 8 pages."
+    },
+    {
+     "requirement": "Submit notebook and PDF by 5 December.",
+     "source_quote": "Submit notebook and PDF by 5 December."
+    }
+   ],
+   "dropped": 0,
+   "found": 7,
+   "labelled": 7,
+   "recall": 1.0,
+   "missed": [],
+   "brief_excerpt": "Rubric - Data analysis project. Data cleaning (20): missing values handled and documented. Visualisation (20): at least 3 charts, each with labelled axes. Interpretation (30): conclusions supported by the data. Code quality (20): runs end to end from the README. Presentation (10): max 8 pages. Submit notebook and PDF by 5 December.",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 0.8849279880523682,
+    "input_tokens": 207,
+    "output_tokens": 255
+   }
+  },
+  {
+   "case": "syn_thesis",
+   "source": "synthetic",
+   "failed": null,
+   "private": false,
+   "items": [
+    {
+     "requirement": "Write a thesis proposal with a length of 2 pages.",
+     "source_quote": "Thesis proposal (2 pages)."
+    },
+    {
+     "requirement": "Include research question, motivation, method, timeline and 5 references.",
+     "source_quote": "Include research question, motivation, method, timeline and 5 references."
+    },
+    {
+     "requirement": "Use 11pt font size.",
+     "source_quote": "Font 11pt, margins 2.5 cm."
+    },
+    {
+     "requirement": "Use 2.5 cm margins.",
+     "source_quote": "Font 11pt, margins 2.5 cm."
+    },
+    {
+     "requirement": "Name your supervisor candidate.",
+     "source_quote": "Name your supervisor candidate."
+    },
+    {
+     "requirement": "Submit by 28 November.",
+     "source_quote": "Submit by 28 November via the department form, not Moodle."
+    },
+    {
+     "requirement": "Submit via the department form, not Moodle.",
+     "source_quote": "Submit by 28 November via the department form, not Moodle."
+    },
+    {
+     "requirement": "Ensure the proposal does not exceed 2 pages, as proposals above 2 pages are not reviewed.",
+     "source_quote": "Proposals above 2 pages are not reviewed."
+    }
+   ],
+   "dropped": 0,
+   "found": 7,
+   "labelled": 7,
+   "recall": 1.0,
+   "missed": [],
+   "brief_excerpt": "Thesis proposal (2 pages). Include research question, motivation, method, timeline and 5 references. Font 11pt, margins 2.5 cm. Name your supervisor candidate. Submit by 28 November via the department form, not Moodle. Proposals above 2 pages are not reviewed.",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 1.1390812397003174,
+    "input_tokens": 189,
+    "output_tokens": 338
+   }
+  },
+  {
+   "case": "bss_ex01",
+   "source": "real",
+   "failed": null,
+   "private": true,
+   "items": [
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    }
+   ],
+   "dropped": 0,
+   "found": 9,
+   "labelled": 9,
+   "recall": 1.0,
+   "missed": [],
+   "brief_excerpt": "[withheld: private course material]",
+   "downgraded": 0,
+   "draft_excerpt": "[withheld: private course material]",
+   "verdicts": [
+    {
+     "keys": [
+      "what is an information system"
+     ],
+     "expected": "met",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    },
+    {
+     "keys": [
+      "management, organization and technology components"
+     ],
+     "expected": "met",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    },
+    {
+     "keys": [
+      "what academic disciplines"
+     ],
+     "expected": "missing",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    },
+    {
+     "keys": [
+      "two cases studies"
+     ],
+     "expected": "missing",
+     "got": "missing",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    },
+    {
+     "keys": [
+      "at least 4"
+     ],
+     "expected": "missing",
+     "got": "missing",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    },
+    {
+     "keys": [
+      "each of the following formal goals"
+     ],
+     "expected": "missing",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    },
+    {
+     "keys": [
+      "chapter 1 of the laudon book"
+     ],
+     "expected": "uncertain",
+     "got": "uncertain",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    }
+   ],
+   "stats": {
+    "calls": 2,
+    "tries": 2,
+    "seconds": 2.5247445106506348,
+    "input_tokens": 1043,
+    "output_tokens": 687
+   }
+  },
+  {
+   "case": "bss_ex02",
+   "source": "real",
+   "failed": "extraction: Expecting ',' delimiter: line 4 column 122 (char 267)",
+   "private": true,
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 0.825206995010376,
+    "input_tokens": 203,
+    "output_tokens": 166
+   },
+   "verdicts": []
+  },
+  {
+   "case": "bss_ex04a_aris",
+   "source": "real",
+   "failed": null,
+   "private": true,
+   "items": [
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    }
+   ],
+   "dropped": 0,
+   "found": 3,
+   "labelled": 3,
+   "recall": 1.0,
+   "missed": [],
+   "brief_excerpt": "[withheld: private course material]",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 0.6404528617858887,
+    "input_tokens": 730,
+    "output_tokens": 93
+   }
+  },
+  {
+   "case": "bss_ex04b_bpmn",
+   "source": "real",
+   "failed": null,
+   "private": true,
+   "items": [
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    }
+   ],
+   "dropped": 0,
+   "found": 3,
+   "labelled": 4,
+   "recall": 0.75,
+   "missed": [
+    [
+     "modeled in a sub-process"
+    ]
+   ],
+   "brief_excerpt": "[withheld: private course material]",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 0.683323860168457,
+    "input_tokens": 753,
+    "output_tokens": 130
+   }
+  },
+  {
+   "case": "bss_ex05_bpmn",
+   "source": "real",
+   "failed": null,
+   "private": true,
+   "items": [],
+   "dropped": 0,
+   "found": 0,
+   "labelled": 6,
+   "recall": 0.0,
+   "missed": [
+    [
+     "only confirmed if the product is in stock"
+    ],
+    [
+     "needs to be manufactured"
+    ],
+    [
+     "data objects as input or output"
+    ],
+    [
+     "resource perspective"
+    ],
+    [
+     "enhance the private process"
+    ],
+    [
+     "use message flows"
+    ]
+   ],
+   "brief_excerpt": "[withheld: private course material]",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 0.5984265804290771,
+    "input_tokens": 1005,
+    "output_tokens": 1
+   }
+  },
+  {
+   "case": "bss_ex06_bi",
+   "source": "real",
+   "failed": null,
+   "private": true,
+   "items": [
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    }
+   ],
+   "dropped": 0,
+   "found": 6,
+   "labelled": 6,
+   "recall": 1.0,
+   "missed": [],
+   "brief_excerpt": "[withheld: private course material]",
+   "downgraded": 0,
+   "draft_excerpt": "[withheld: private course material]",
+   "verdicts": [
+    {
+     "keys": [
+      "chapter 6.2 and 6.3"
+     ],
+     "expected": "uncertain",
+     "got": "missing",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    },
+    {
+     "keys": [
+      "page 265/266"
+     ],
+     "expected": "missing",
+     "got": "missing",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    },
+    {
+     "keys": [
+      "name the most prominent tools"
+     ],
+     "expected": "met",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    },
+    {
+     "keys": [
+      "publicly available material"
+     ],
+     "expected": "met",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    },
+    {
+     "keys": [
+      "market reports"
+     ],
+     "expected": "met",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    },
+    {
+     "keys": [
+      "videos"
+     ],
+     "expected": "missing",
+     "got": "missing",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    }
+   ],
+   "stats": {
+    "calls": 2,
+    "tries": 2,
+    "seconds": 2.3617565631866455,
+    "input_tokens": 759,
+    "output_tokens": 551
+   }
+  },
+  {
+   "case": "bss_ex07_scm_crm",
+   "source": "real",
+   "failed": null,
+   "private": true,
+   "items": [
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    }
+   ],
+   "dropped": 0,
+   "found": 8,
+   "labelled": 8,
+   "recall": 1.0,
+   "missed": [],
+   "brief_excerpt": "[withheld: private course material]",
+   "downgraded": 0,
+   "draft_excerpt": "[withheld: private course material]",
+   "verdicts": [
+    {
+     "keys": [
+      "chapter 9.2"
+     ],
+     "expected": "uncertain",
+     "got": "missing",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    },
+    {
+     "keys": [
+      "page 389/390"
+     ],
+     "expected": "missing",
+     "got": "missing",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    },
+    {
+     "keys": [
+      "name the most prominent tools"
+     ],
+     "expected": "met",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    },
+    {
+     "keys": [
+      "publicly available material regarding their functionality"
+     ],
+     "expected": "met",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    },
+    {
+     "keys": [
+      "market reports"
+     ],
+     "expected": "met",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    },
+    {
+     "keys": [
+      "chapter 9.3"
+     ],
+     "expected": "uncertain",
+     "got": "missing",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    },
+    {
+     "keys": [
+      "page 400/401"
+     ],
+     "expected": "missing",
+     "got": "missing",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    },
+    {
+     "keys": [
+      "compare the functionalities"
+     ],
+     "expected": "met",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    }
+   ],
+   "stats": {
+    "calls": 2,
+    "tries": 2,
+    "seconds": 2.3751018047332764,
+    "input_tokens": 946,
+    "output_tokens": 714
+   }
+  },
+  {
+   "case": "it_ex01",
+   "source": "real",
+   "failed": null,
+   "private": true,
+   "items": [
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    }
+   ],
+   "dropped": 0,
+   "found": 4,
+   "labelled": 4,
+   "recall": 1.0,
+   "missed": [],
+   "brief_excerpt": "[withheld: private course material]",
+   "downgraded": 0,
+   "draft_excerpt": "[withheld: private course material]",
+   "verdicts": [
+    {
+     "keys": [
+      "example of each security dilemma"
+     ],
+     "expected": "met",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    },
+    {
+     "keys": [
+      "integrity and availability requirements"
+     ],
+     "expected": "met",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    },
+    {
+     "keys": [
+      "four possible ways"
+     ],
+     "expected": "missing",
+     "got": "missing",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    },
+    {
+     "keys": [
+      "security measures and classify"
+     ],
+     "expected": "missing",
+     "got": "missing",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]"
+    }
+   ],
+   "stats": {
+    "calls": 2,
+    "tries": 2,
+    "seconds": 1.8058438301086426,
+    "input_tokens": 902,
+    "output_tokens": 398
+   }
+  },
+  {
+   "case": "it_ex03",
+   "source": "real",
+   "failed": null,
+   "private": true,
+   "items": [],
+   "dropped": 0,
+   "found": 0,
+   "labelled": 5,
+   "recall": 0.0,
+   "missed": [
+    [
+     "encrypt 24"
+    ],
+    [
+     "e = 59"
+    ],
+    [
+     "ciphertext 32"
+    ],
+    [
+     "n = 55"
+    ],
+    [
+     "write a program"
+    ]
+   ],
+   "brief_excerpt": "[withheld: private course material]",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 0.5720498561859131,
+    "input_tokens": 401,
+    "output_tokens": 1
+   }
+  },
+  {
+   "case": "it_ex04",
+   "source": "real",
+   "failed": null,
+   "private": true,
+   "items": [],
+   "dropped": 0,
+   "found": 0,
+   "labelled": 13,
+   "recall": 0.0,
+   "missed": [
+    [
+     "choose the one model"
+    ],
+    [
+     "briefly justify"
+    ],
+    [
+     "how many users have the same salt"
+    ],
+    [
+     "preferred salt length"
+    ],
+    [
+     "which security dilemmas"
+    ],
+    [
+     "number of passwords contained in the class"
+    ],
+    [
+     "for each form of passwords"
+    ],
+    [
+     "total number of passwords"
+    ],
+    [
+     "percentage of passwords"
+    ],
+    [
+     "good or bad"
+    ],
+    [
+     "filter table t"
+    ],
+    [
+     "kirchberg"
+    ],
+    [
+     "hash function h3"
+    ]
+   ],
+   "brief_excerpt": "[withheld: private course material]",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 0.6624979972839355,
+    "input_tokens": 963,
+    "output_tokens": 1
+   }
+  },
+  {
+   "case": "it_ex05",
+   "source": "real",
+   "failed": null,
+   "private": true,
+   "items": [
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    }
+   ],
+   "dropped": 0,
+   "found": 7,
+   "labelled": 7,
+   "recall": 1.0,
+   "missed": [],
+   "brief_excerpt": "[withheld: private course material]",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 3,
+    "seconds": 8.97445273399353,
+    "input_tokens": 838,
+    "output_tokens": 373
+   }
+  },
+  {
+   "case": "it_ex06",
+   "source": "real",
+   "failed": null,
+   "private": true,
+   "items": [
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    }
+   ],
+   "dropped": 0,
+   "found": 4,
+   "labelled": 4,
+   "recall": 1.0,
+   "missed": [],
+   "brief_excerpt": "[withheld: private course material]",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 0.8129775524139404,
+    "input_tokens": 684,
+    "output_tokens": 209
+   }
+  },
+  {
+   "case": "it_ex06_7",
+   "source": "real",
+   "failed": null,
+   "private": true,
+   "items": [
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    }
+   ],
+   "dropped": 0,
+   "found": 4,
+   "labelled": 4,
+   "recall": 1.0,
+   "missed": [],
+   "brief_excerpt": "[withheld: private course material]",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 0.9149117469787598,
+    "input_tokens": 574,
+    "output_tokens": 258
+   }
+  },
+  {
+   "case": "it_ex07_firewalls",
+   "source": "real",
+   "failed": null,
+   "private": true,
+   "items": [
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    }
+   ],
+   "dropped": 0,
+   "found": 2,
+   "labelled": 10,
+   "recall": 0.2,
+   "missed": [
+    [
+     "what types of information could be used"
+    ],
+    [
+     "reconcile these conflicting demands"
+    ],
+    [
+     "which of the inbound rules"
+    ],
+    [
+     "what would you do to fix them"
+    ],
+    [
+     "access facebook"
+    ],
+    [
+     "blocked from the internet entirely"
+    ],
+    [
+     "allow all icmp messages"
+    ],
+    [
+     "messages to depaul"
+    ]
+   ],
+   "brief_excerpt": "[withheld: private course material]",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 0.912574052810669,
+    "input_tokens": 1029,
+    "output_tokens": 239
+   }
+  },
+  {
+   "case": "it_security_ex2",
+   "source": "real",
+   "failed": null,
+   "private": true,
+   "items": [
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    }
+   ],
+   "dropped": 0,
+   "found": 6,
+   "labelled": 6,
+   "recall": 1.0,
+   "missed": [],
+   "brief_excerpt": "[withheld: private course material]",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 1.0625622272491455,
+    "input_tokens": 270,
+    "output_tokens": 328
+   }
+  },
+  {
+   "case": "os2_lab01_paging",
+   "source": "real",
+   "failed": null,
+   "private": true,
+   "items": [
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    }
+   ],
+   "dropped": 0,
+   "found": 4,
+   "labelled": 6,
+   "recall": 0.6666666666666666,
+   "missed": [
+    [
+     "optimal replacement"
+    ],
+    [
+     "lru"
+    ]
+   ],
+   "brief_excerpt": "[withheld: private course material]",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 0.9371356964111328,
+    "input_tokens": 455,
+    "output_tokens": 254
+   }
+  },
+  {
+   "case": "os2_lab02_threads",
+   "source": "real",
+   "failed": null,
+   "private": true,
+   "items": [
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    }
+   ],
+   "dropped": 1,
+   "found": 10,
+   "labelled": 11,
+   "recall": 0.9090909090909091,
+   "missed": [
+    [
+     "different column"
+    ]
+   ],
+   "brief_excerpt": "[withheld: private course material]",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 2.0173332691192627,
+    "input_tokens": 546,
+    "output_tokens": 736
+   }
+  },
+  {
+   "case": "os2_lab03_threads",
+   "source": "real",
+   "failed": null,
+   "private": true,
+   "items": [
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    }
+   ],
+   "dropped": 0,
+   "found": 8,
+   "labelled": 9,
+   "recall": 0.8888888888888888,
+   "missed": [
+    [
+     "thread pool"
+    ]
+   ],
+   "brief_excerpt": "[withheld: private course material]",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 1.3778910636901855,
+    "input_tokens": 1261,
+    "output_tokens": 494
+   }
+  },
+  {
+   "case": "os2_lab04_scheduling",
+   "source": "real",
+   "failed": null,
+   "private": true,
+   "items": [
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    }
+   ],
+   "dropped": 0,
+   "found": 4,
+   "labelled": 8,
+   "recall": 0.5,
+   "missed": [
+    [
+     "10ms time slice"
+    ],
+    [
+     "the older process"
+    ],
+    [
+     "zero time"
+    ],
+    [
+     "smaller priority number"
+    ]
+   ],
+   "brief_excerpt": "[withheld: private course material]",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 0.7578916549682617,
+    "input_tokens": 549,
+    "output_tokens": 141
+   }
+  },
+  {
+   "case": "uml_project",
+   "source": "real",
+   "failed": null,
+   "private": true,
+   "items": [
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    }
+   ],
+   "dropped": 0,
+   "found": 10,
+   "labelled": 14,
+   "recall": 0.7142857142857143,
+   "missed": [
+    [
+     "easy to maintain and extend"
+    ],
+    [
+     "correct notation"
+    ],
+    [
+     "explain your implementation"
+    ],
+    [
+     "register your team"
+    ]
+   ],
+   "brief_excerpt": "[withheld: private course material]",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 1.7286529541015625,
+    "input_tokens": 830,
+    "output_tokens": 600
+   }
+  }
+ ]
+}

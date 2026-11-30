@@ -1,6 +1,9 @@
 """Run Markr's AI pipeline over every case in eval/cases and score it.
 
-    python eval/run_eval.py eval/configs/m3_baseline.json
+    python eval/run_eval.py eval/configs/m3_baseline.json [--fresh]
+
+Finished cases are cached in eval/results_private/cache/<config>/, so a rerun only calls the AI for
+cases that are missing or failed. Use --fresh after you change a prompt or a label.
 
 Case folder: eval/cases/<id>/
     brief.txt | brief.pdf | brief.docx      the assignment brief
@@ -27,7 +30,7 @@ import os  # noqa: E402
 
 from markr.check import check_draft  # noqa: E402
 from markr.extract import extract_requirements  # noqa: E402
-from markr.files import read_upload  # noqa: E402
+from markr.files import FileProblem, read_upload  # noqa: E402
 from markr.llm import LLMUnavailable  # noqa: E402
 from markr.validate import norm  # noqa: E402
 
@@ -52,13 +55,19 @@ def matches(item, keys):
 
 def run_case(folder, cfg, model, ask=None):
     labels = json.loads((folder / "labels.json").read_text(encoding="utf-8"))
-    brief, _ = load_text(find_file(folder, "brief"))
     rec = {"case": folder.name, "source": labels.get("source", "real"), "failed": None,
            "private": folder.parent.name == "cases_private"}
+    try:
+        brief, _ = load_text(find_file(folder, "brief"))
+    except FileProblem as e:
+        rec["failed"] = f"brief unreadable: {e}"
+        rec["stats"] = {}
+        return rec
     stats = {}
     try:
         kept, rejected = extract_requirements(brief, prompt_path=ROOT / cfg["extract_prompt"],
-                                              model=model, stats=stats)
+                                              model=model, stats=stats,
+                                              reask=cfg.get("reask_on_bad_output", False))
     except (LLMUnavailable, ValueError) as e:
         rec["failed"] = f"extraction: {e}"
         rec["stats"] = stats
@@ -73,10 +82,16 @@ def run_case(folder, cfg, model, ask=None):
     draft_file = find_file(folder, "draft")
     verdict_rows = []
     if draft_file and labels.get("verdicts"):
-        draft, pages = load_text(draft_file)
+        try:
+            draft, pages = load_text(draft_file)
+        except FileProblem as e:
+            rec["check_failed"] = f"draft unreadable: {e}"
+            rec["verdicts"] = []
+            rec["stats"] = stats
+            return rec
         try:
             results = check_draft(kept, draft, pages, prompt_path=ROOT / cfg["check_prompt"],
-                                  model=model, stats=stats)
+                                  model=model, stats=stats, code_rules=cfg.get("code_rules", False))
         except (LLMUnavailable, ValueError) as e:
             rec["check_failed"] = str(e)
             results = None
@@ -93,6 +108,30 @@ def run_case(folder, cfg, model, ask=None):
             rec["draft_excerpt"] = draft[:1500]
     rec["verdicts"] = verdict_rows
     rec["stats"] = stats
+    return flag_conflicts(rec)
+
+
+def flag_conflicts(rec):
+    """Flag labels that cannot all be right.
+
+    When the AI merges two rules into one checklist item, that item gets one verdict. If my labels for
+    the two rules expect different answers (for example "units" met and "uncertainties" missing), at most one
+    of them can match. Every label is still scored, so no result is hidden. The flag only lets the report
+    say how much of the error comes from merged items. Also undoes an older scoring that excluded such labels.
+    """
+    rows = rec.get("verdicts", [])
+    for r in rows:
+        if r["got"] == "merged item":
+            r["got"] = r.pop("actual")
+        r.pop("conflict", None)
+    groups = {}
+    for r in rows:
+        if r["got"] != "not extracted" and r.get("requirement"):
+            groups.setdefault(r["requirement"], []).append(r)
+    for g in groups.values():
+        if len({r["expected"] for r in g}) > 1:
+            for r in g:
+                r["conflict"] = True
     return rec
 
 
@@ -107,10 +146,14 @@ def summarize(records, prices):
     v = [x for r in ok for x in r.get("verdicts", []) if x["got"] != "not extracted"]
     out["verdicts_scored"] = len(v)
     out["verdicts_not_extracted"] = sum(1 for r in ok for x in r.get("verdicts", []) if x["got"] == "not extracted")
+    out["verdicts_conflicting"] = sum(1 for x in v if x.get("conflict"))
     if v:
         out["verdict_accuracy"] = round(sum(x["got"] == x["expected"] for x in v) / len(v), 3)
         out["false_met"] = sum(1 for x in v if x["got"] == "met" and x["expected"] != "met")
         out["false_met_rate"] = round(out["false_met"] / len(v), 3)
+    clean = [x for x in v if not x.get("conflict")]
+    if clean:
+        out["verdict_accuracy_without_conflicts"] = round(sum(x["got"] == x["expected"] for x in clean) / len(clean), 3)
     out["items_per_brief"] = round(statistics.mean(len(r["items"]) for r in ok), 1) if ok else 0
     out["dropped_by_quote_check"] = sum(r["dropped"] for r in ok)
     out["downgraded_by_evidence_check"] = sum(r.get("downgraded", 0) for r in ok)
@@ -143,6 +186,7 @@ def failures(records):
             if x["got"] != x["expected"] and x["got"] != "not extracted":
                 out.append({"case": r["case"], "kind": "wrong verdict", "keys": x["keys"],
                             "expected": x["expected"], "got": x["got"], "evidence": x.get("evidence", ""),
+                            "merged_with_conflicting_label": bool(x.get("conflict")),
                             "input": r.get("draft_excerpt", "")})
     return out
 
@@ -186,7 +230,23 @@ def markdown(cfg, model, summary, fails):
     return "\n".join(lines)
 
 
-def main(config_path):
+def run_or_load(folder, cfg, model, cache, fresh):
+    """Reuse a finished case from an earlier run, so a crash or a quota error does not cost the AI calls again."""
+    cached = cache / f"{folder.name}.json"
+    if cached.exists() and not fresh:
+        return json.loads(cached.read_text(encoding="utf-8"))
+    rec = run_case(folder, cfg, model)
+    if rec["failed"] and "429" in rec["failed"]:  # free-tier rate limit: wait out the minute, try once more
+        print("   rate limit, waiting 40 s and trying once more", flush=True)
+        time.sleep(40)
+        rec = run_case(folder, cfg, model)
+    if not rec["failed"]:
+        cache.mkdir(parents=True, exist_ok=True)
+        cached.write_text(json.dumps(rec, ensure_ascii=False), encoding="utf-8")
+    return rec
+
+
+def main(config_path, fresh=False):
     cfg = json.loads(Path(config_path).read_text(encoding="utf-8"))
     model = os.environ.get(cfg["model_env"])
     if not model:
@@ -196,9 +256,17 @@ def main(config_path):
     folders = sorted(p for d in ("cases", "cases_private") if (ROOT / "eval" / d).exists()
                      for p in (ROOT / "eval" / d).iterdir() if (p / "labels.json").exists())
     records = []
+    limited = 0
     for i, folder in enumerate(folders, 1):
         print(f"[{i}/{len(folders)}] {folder.name}", flush=True)
-        records.append(run_case(folder, cfg, model))
+        rec = flag_conflicts(run_or_load(folder, cfg, model, ROOT / "eval" / "results_private" / "cache" / cfg["name"], fresh))
+        records.append(rec)
+        limited = limited + 1 if rec["failed"] and "429" in rec["failed"] else 0
+        if limited >= 3:
+            sys.exit(f"Stopped: three cases in a row failed with HTTP 429 for {model}.\n"
+                     f"Last error: {rec['failed']}\n"
+                     "The model's quota looks used up or not available on your plan. Finished cases are saved; "
+                     "run the same command again later, or enable billing for the key.")
         time.sleep(1)
     summary = summarize(records, prices_all.get(cfg["model_env"]))
     # Full results (with the real inputs and outputs) stay on this computer in results_private/.
@@ -215,6 +283,7 @@ def main(config_path):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        sys.exit("usage: python eval/run_eval.py eval/configs/<config>.json")
-    main(sys.argv[1])
+    args = [a for a in sys.argv[1:] if a != "--fresh"]
+    if len(args) != 1:
+        sys.exit("usage: python eval/run_eval.py eval/configs/<config>.json [--fresh]")
+    main(args[0], fresh="--fresh" in sys.argv)

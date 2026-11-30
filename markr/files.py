@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 from collections import namedtuple
 
 from pypdf import PdfReader
+from pypdf.errors import DependencyError
 
 ReadResult = namedtuple("ReadResult", ["text", "pages"])
 
@@ -69,6 +70,10 @@ def _read_pdf(name, data):
         return ReadResult(text, len(reader.pages))
     except FileProblem:
         raise
+    except DependencyError:
+        raise FileProblem(
+            f"{name} is encrypted and Markr is missing a component to open it. "
+            "Run: pip install -r requirements.txt (it needs the 'cryptography' package).")
     except Exception:
         raise FileProblem(
             f"{name} could not be opened. It may be damaged. Try exporting it as a PDF "

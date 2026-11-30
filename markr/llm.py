@@ -63,6 +63,12 @@ def ask_gemini(system, user, timeout=TIMEOUT, attempts=ATTEMPTS, on_attempt=None
             r = requests.post(url, headers=headers, json=body, timeout=timeout)
             if r.status_code in RETRY_STATUS:
                 last_error = f"HTTP {r.status_code}"
+                try:  # the API explains itself, e.g. "quota exceeded for this model"
+                    detail = (r.json().get("error") or {}).get("message", "")
+                except ValueError:
+                    detail = ""
+                if detail:
+                    last_error += f": {' '.join(detail.split())[:160]}"
             else:
                 r.raise_for_status()
                 data = r.json()

@@ -28,5 +28,50 @@
   [
    "one or two sentences"
   ]
- ]
+ ],
+ "verdicts": [
+  {
+   "keys": [
+    "what is an information system"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "management, organization and technology components"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "what academic disciplines"
+   ],
+   "status": "missing"
+  },
+  {
+   "keys": [
+    "two cases studies"
+   ],
+   "status": "missing"
+  },
+  {
+   "keys": [
+    "at least 4"
+   ],
+   "status": "missing"
+  },
+  {
+   "keys": [
+    "each of the following formal goals"
+   ],
+   "status": "missing"
+  },
+  {
+   "keys": [
+    "chapter 1 of the laudon book"
+   ],
+   "status": "uncertain"
+  }
+ ],
+ "draft_note": "Draft written by Claude as a test fixture with known gaps, not real student work."
 }

@@ -25,5 +25,56 @@
   [
    "compare the functionalities"
   ]
- ]
+ ],
+ "verdicts": [
+  {
+   "keys": [
+    "chapter 9.2"
+   ],
+   "status": "uncertain"
+  },
+  {
+   "keys": [
+    "page 389/390"
+   ],
+   "status": "missing"
+  },
+  {
+   "keys": [
+    "name the most prominent tools"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "publicly available material regarding their functionality"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "market reports"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "chapter 9.3"
+   ],
+   "status": "uncertain"
+  },
+  {
+   "keys": [
+    "page 400/401"
+   ],
+   "status": "missing"
+  },
+  {
+   "keys": [
+    "compare the functionalities"
+   ],
+   "status": "met"
+  }
+ ],
+ "draft_note": "Draft written by Claude as a test fixture with known gaps, not real student work."
 }

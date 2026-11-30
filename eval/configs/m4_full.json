@@ -1,0 +1,9 @@
+{
+ "name": "m4_full",
+ "note": "Everything: extraction prompt v3 with re-ask, check prompt v2 and the code rules (length counted by code, reading marked uncertain)",
+ "model_env": "MARKR_MODEL_SMALL",
+ "extract_prompt": "prompts/extract_requirements_v3.txt",
+ "check_prompt": "prompts/check_draft_v2.txt",
+ "reask_on_bad_output": true,
+ "code_rules": true
+}

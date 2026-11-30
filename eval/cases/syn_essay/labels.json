@@ -25,5 +25,53 @@
    "late",
    "10%"
   ]
- ]
+ ],
+ "verdicts": [
+  {
+   "keys": [
+    "1500",
+    "word"
+   ],
+   "status": "missing"
+  },
+  {
+   "keys": [
+    "pdf"
+   ],
+   "status": "uncertain"
+  },
+  {
+   "keys": [
+    "14 november"
+   ],
+   "status": "uncertain"
+  },
+  {
+   "keys": [
+    "harvard"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "6",
+    "source"
+   ],
+   "status": "missing"
+  },
+  {
+   "keys": [
+    "title page"
+   ],
+   "status": "missing"
+  },
+  {
+   "keys": [
+    "late",
+    "10%"
+   ],
+   "status": "uncertain"
+  }
+ ],
+ "draft_note": "Draft written by Claude as a test fixture with known gaps, not real student work."
 }

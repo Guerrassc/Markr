@@ -24,5 +24,52 @@
   [
    "uncertaint"
   ]
- ]
+ ],
+ "verdicts": [
+  {
+   "keys": [
+    "error analysis"
+   ],
+   "status": "missing"
+  },
+  {
+   "keys": [
+    "unit"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "uncertaint"
+   ],
+   "status": "missing"
+  },
+  {
+   "keys": [
+    "6",
+    "page"
+   ],
+   "status": "uncertain"
+  },
+  {
+   "keys": [
+    "lab3"
+   ],
+   "status": "uncertain"
+  },
+  {
+   "keys": [
+    "24 november"
+   ],
+   "status": "uncertain"
+  },
+  {
+   "keys": [
+    "group",
+    "2"
+   ],
+   "status": "uncertain"
+  }
+ ],
+ "draft_note": "Draft written by Claude as a test fixture with known gaps, not real student work."
 }

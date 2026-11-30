@@ -1,0 +1,8 @@
+{
+ "name": "large_model_v3",
+ "note": "Larger model with prompt v3 and one re-ask on invalid or empty answers",
+ "model_env": "MARKR_MODEL_LARGE",
+ "extract_prompt": "prompts/extract_requirements_v3.txt",
+ "check_prompt": "prompts/check_draft_v1.txt",
+ "reask_on_bad_output": true
+}

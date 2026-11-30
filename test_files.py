@@ -37,4 +37,11 @@ assert "old Word format" in problem("old.doc", b"\xd0\xcf\x11\xe0")
 assert "No text found" in problem("blank.docx", make_docx([""]))
 assert "PDF, Word" in problem("pic.png", b"x")
 
+# --- a missing 'cryptography' package for an encrypted PDF is reported as what it is, not as "damaged"
+from unittest import mock
+from pypdf.errors import DependencyError
+with mock.patch("markr.files.PdfReader", side_effect=DependencyError("cryptography>=3.1 is required")):
+    msg = problem("locked.pdf", b"%PDF-1.7 x")
+assert "cryptography" in msg and "damaged" not in msg
+
 print("file reader checks passed")

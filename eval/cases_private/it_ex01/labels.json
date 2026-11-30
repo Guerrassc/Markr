@@ -13,5 +13,32 @@
   [
    "security measures and classify"
   ]
- ]
+ ],
+ "verdicts": [
+  {
+   "keys": [
+    "example of each security dilemma"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "integrity and availability requirements"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "four possible ways"
+   ],
+   "status": "missing"
+  },
+  {
+   "keys": [
+    "security measures and classify"
+   ],
+   "status": "missing"
+  }
+ ],
+ "draft_note": "Draft written by Claude as a test fixture with known gaps, not real student work."
 }

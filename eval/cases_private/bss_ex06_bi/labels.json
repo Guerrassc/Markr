@@ -19,5 +19,44 @@
   [
    "videos"
   ]
- ]
+ ],
+ "verdicts": [
+  {
+   "keys": [
+    "chapter 6.2 and 6.3"
+   ],
+   "status": "uncertain"
+  },
+  {
+   "keys": [
+    "page 265/266"
+   ],
+   "status": "missing"
+  },
+  {
+   "keys": [
+    "name the most prominent tools"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "publicly available material"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "market reports"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "videos"
+   ],
+   "status": "missing"
+  }
+ ],
+ "draft_note": "Draft written by Claude as a test fixture with known gaps, not real student work."
 }

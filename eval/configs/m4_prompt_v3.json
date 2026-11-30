@@ -1,0 +1,8 @@
+{
+ "name": "m4_prompt_v3",
+ "note": "Prompt v3 (tasks and sub-questions, conditions, marking weights, optional items) and one re-ask on invalid or empty answers",
+ "model_env": "MARKR_MODEL_SMALL",
+ "extract_prompt": "prompts/extract_requirements_v3.txt",
+ "check_prompt": "prompts/check_draft_v1.txt",
+ "reask_on_bad_output": true
+}

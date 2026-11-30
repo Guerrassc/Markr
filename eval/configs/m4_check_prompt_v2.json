@@ -1,0 +1,9 @@
+{
+ "name": "m4_check_prompt_v2",
+ "note": "Extraction prompt v3 with re-ask, check prompt v2 (partial is not met, unobservable is uncertain, evidence must show the thing, give a reason)",
+ "model_env": "MARKR_MODEL_SMALL",
+ "extract_prompt": "prompts/extract_requirements_v3.txt",
+ "check_prompt": "prompts/check_draft_v2.txt",
+ "reask_on_bad_output": true,
+ "code_rules": false
+}

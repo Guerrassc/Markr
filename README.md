@@ -50,7 +50,20 @@ See `docs/architecture.md`.
 - **Runs:** `python eval/run_eval.py eval/configs/m3_baseline.json` (the M3 app: small model, prompt v2), `.../large_model.json` (larger model, same prompts), then one run per change. `python eval/compare.py` prints the before and after table.
 - **Issues and fixes:** `eval/ISSUES.md`. **Failure cases** with the real input and output are written to `eval/results/<run>.md` after each run.
 
-Status: the harness and the 20 labelled cases are ready. Results are not in yet, so no accuracy figure is claimed here.
+Verdicts are scored on 6 drafts that Claude wrote as test fixtures with known gaps (39 labelled verdicts). They are not real student work, and real drafts are still to be collected, so the verdict figures are a first test only.
+
+**Results, small model (`gemini-3.5-flash-lite`), M3 app against the final version:**
+
+| | M3 baseline | final (`m4_full`) |
+|---|---|---|
+| requirement recall, 20 real briefs (a failed case counts as 0) | 0.681 | 0.936 |
+| failed cases | 1 | 0 |
+| checklist items per brief | 5.3 | 9.1 |
+| verdict accuracy, every label | 0.821 | 0.763 |
+| false "met" (of 39 labels) | 3 | 2 |
+| cost per case | $0.00098 | $0.00174 |
+
+Recall rose clearly. The verdict checker did not improve overall, and 39 labels are too few to measure a change. Two runs with the same prompt differ by about plus or minus 0.05 recall per case, so small gaps are noise. The code rules (length counted by code, "read chapter" marked uncertain) fix specific cases, which are listed in `eval/ISSUES.md`. How the verdicts are scored, and how that scoring changed during M4, is in `eval/README.md`. The larger model could not be run on the free tier (HTTP 429 on all 30 cases).
 
 ## 7. Limitations, risks, privacy and ethics
 
@@ -79,22 +92,23 @@ Status: the harness and the 20 labelled cases are ready. Results are not in yet,
 
 **Costs.**
 
-- **AI:** about $0.00327 per action (3,800 input + 850 output tokens at $0.30 and $2.50 per 1M tokens, Gemini 3.5 Flash-Lite paid tier). The larger model costs about $0.00604. These token counts are the M2 estimate. The M4 evaluation records the real tokens per case and replaces them.
+- **AI, measured in the M4 evaluation:** about $0.0017 per case-run in the final version (one extraction call of about 810 input and 600 output tokens, plus one check call for 6 of the 30 cases). The M3 app cost $0.00098. The version in M4 is about 78% more expensive because the new prompt lists more items, and it finds far more of the requirements. The M2 estimate was $0.00327 per action, so the measurement is lower. At $0.30 and $2.50 per 1M tokens (Gemini 3.5 Flash-Lite paid tier) the larger model is estimated at about $0.00604 per action (M2 estimate, never measured).
 - **Paid tier is required.** On Google's free tier, prompts can be used to improve Google's products, and on the paid tier they are not. A product that handles students' briefs and drafts must use the paid tier, so the figures above are paid-tier prices.
 - **Fixed cost:** $9.80 to $16.80 per month for hosting, from the M3 report. I use the high end.
-- **Usage assumptions (mine, to check with test users):** a free student does 10 AI actions a month ($0.033), a paying student 40 ($0.13).
-- **Payment fee assumption:** 0.25 EUR + 1.5% per charge, so a paying student leaves about 2.56 EUR after fees and AI. Dollars and euros are treated as equal in this rough estimate.
+- **Usage assumptions (mine, to check with test users):** a free student does 10 AI actions a month ($0.017), a paying student 40 ($0.07).
+- **Payment fee assumption:** 0.25 EUR + 1.5% per charge, so a paying student leaves about 2.63 EUR after fees and AI. Dollars and euros are treated as equal in this rough estimate.
 
 **Break-even.** Fixed cost alone is covered by 7 paying students. With free users included, the AI cost of free users has to be paid for as well:
 
 | 500 users in total | paying | monthly result |
 |---|---|---|
-| 2% pay | 10 | -7 |
-| 3% pay | 15 | +6 |
-| 5% pay | 25 | +32 |
-| 10% pay | 50 | +97 |
+| 1% pay | 5 | -12 |
+| 2% pay | 10 | +1 |
+| 3% pay | 15 | +14 |
+| 5% pay | 25 | +41 |
+| 10% pay | 50 | +107 |
 
-About 2.5% of users must pay at 500 users (4.5% at 200 users, 1.9% at 1,000). The free-tier limits cap what a free user can cost.
+About 1.9% of users must pay at 500 users (3.8% at 200 users, 1.3% at 1,000). The free-tier limits cap what a free user can cost.
 
 **What could make this wrong.** Nobody has yet been asked whether they would pay 2.99 EUR, and the M1 interviews did not test price. In M4 I ask the test users that question. If almost nobody would pay, the next option is a licence for a department or course, where the lecturer gives Markr to a class.
 
