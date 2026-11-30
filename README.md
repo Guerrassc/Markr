@@ -110,7 +110,9 @@ Recall rose clearly. The verdict checker did not improve overall, and 39 labels 
 
 About 1.9% of users must pay at 500 users (3.8% at 200 users, 1.3% at 1,000). The free-tier limits cap what a free user can cost.
 
-**What could make this wrong.** Nobody has yet been asked whether they would pay 2.99 EUR, and the M1 interviews did not test price. In M4 I ask the test users that question. If almost nobody would pay, the next option is a licence for a department or course, where the lecturer gives Markr to a class.
+**Price test (M4).** I asked 5 computer science students I did not know, found online, whether they would pay 2.99 EUR per month. Two said yes, one of them only if the product becomes as accurate as possible. One said it has too few features for that price. Two said they manage without software. Five answers cannot set a price, and none of them had used the app, so the price stays a hypothesis.
+
+**What could make this wrong.** Willingness to pay seems to depend on accuracy and on more features, and some students see no need for software at all. If almost nobody would pay, the next option is a licence for a department or course, where the lecturer gives Markr to a class.
 
 ## 9. AI tools I used
 
