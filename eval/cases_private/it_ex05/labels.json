@@ -1,0 +1,26 @@
+{
+ "source": "real",
+ "requirements": [
+  [
+   "sets of subjects, objects and access rights"
+  ],
+  [
+   "access control lists for this setting"
+  ],
+  [
+   "capability tickets for this setting"
+  ],
+  [
+   "carol's capability tickets"
+  ],
+  [
+   "file c's updated access control list"
+  ],
+  [
+   "pediatrician have this right"
+  ],
+  [
+   "deletemi"
+  ]
+ ]
+}

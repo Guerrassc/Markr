@@ -1,0 +1,44 @@
+{
+ "source": "real",
+ "requirements": [
+  [
+   "choose the one model"
+  ],
+  [
+   "briefly justify"
+  ],
+  [
+   "how many users have the same salt"
+  ],
+  [
+   "preferred salt length"
+  ],
+  [
+   "which security dilemmas"
+  ],
+  [
+   "number of passwords contained in the class"
+  ],
+  [
+   "for each form of passwords"
+  ],
+  [
+   "total number of passwords"
+  ],
+  [
+   "percentage of passwords"
+  ],
+  [
+   "good or bad"
+  ],
+  [
+   "filter table t"
+  ],
+  [
+   "kirchberg"
+  ],
+  [
+   "hash function h3"
+  ]
+ ]
+}

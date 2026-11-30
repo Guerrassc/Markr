@@ -1,0 +1,29 @@
+{
+ "source": "real",
+ "requirements": [
+  [
+   "determine the scheduling of the processes"
+  ],
+  [
+   "fcfs, no preemption"
+  ],
+  [
+   "round robin"
+  ],
+  [
+   "priority-based with preemption"
+  ],
+  [
+   "10ms time slice"
+  ],
+  [
+   "the older process"
+  ],
+  [
+   "zero time"
+  ],
+  [
+   "smaller priority number"
+  ]
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "name": "m3_baseline",
+ "note": "M3 state: small model, extraction prompt v2, check prompt v1",
+ "model_env": "MARKR_MODEL_SMALL",
+ "extract_prompt": "prompts/extract_requirements_v2.txt",
+ "check_prompt": "prompts/check_draft_v1.txt"
+}

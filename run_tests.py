@@ -1,7 +1,7 @@
 import subprocess, sys
 
 failed = False
-for name in ("test_validate.py", "test_files.py", "test_progress.py", "test_db.py"):
+for name in ("test_validate.py", "test_files.py", "test_progress.py", "test_db.py", "test_eval.py"):
     r = subprocess.run([sys.executable, name], capture_output=True, text=True)
     print(f"{name}: {'ok' if r.returncode == 0 else 'FAILED'}")
     if r.returncode:

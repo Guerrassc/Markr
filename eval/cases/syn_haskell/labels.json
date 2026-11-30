@@ -1,0 +1,24 @@
+{
+ "source": "synthetic",
+ "requirements": [
+  [
+   "signature"
+  ],
+  [
+   "base"
+  ],
+  [
+   "assignment2.hs"
+  ],
+  [
+   "1 december"
+  ],
+  [
+   "comment"
+  ],
+  [
+   "60%",
+   "correct"
+  ]
+ ]
+}

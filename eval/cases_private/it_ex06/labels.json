@@ -1,0 +1,17 @@
+{
+ "source": "real",
+ "requirements": [
+  [
+   "suggest a relational database"
+  ],
+  [
+   "explain whether or not each of the following rows"
+  ],
+  [
+   "describe the problems that are likely to occur"
+  ],
+  [
+   "break the table into two tables"
+  ]
+ ]
+}

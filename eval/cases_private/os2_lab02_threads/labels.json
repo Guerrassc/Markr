@@ -1,0 +1,38 @@
+{
+ "source": "real",
+ "requirements": [
+  [
+   "write a java console application"
+  ],
+  [
+   "each count job must be executed in a single thread"
+  ],
+  [
+   "start [number]"
+  ],
+  [
+   "stop [id]"
+  ],
+  [
+   "setmax [id] [number]"
+  ],
+  [
+   "setvalue [id] [number]"
+  ],
+  [
+   "stops all threads"
+  ],
+  [
+   "different column"
+  ],
+  [
+   "<threadid>"
+  ],
+  [
+   "thread sleep"
+  ],
+  [
+   "suspend all counters"
+  ]
+ ]
+}

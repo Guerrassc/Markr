@@ -1,0 +1,1 @@
+Assignment 2 (Haskell). Implement the functions in Assignment2.hs. Do not change the function signatures. No external packages besides base. Submit Assignment2.hs only, no zip. Deadline: 1 December 2026, 23:59. Add a short comment above each function explaining your approach. Marks: 60% correctness (hidden tests), 20% style, 20% comments.

@@ -41,7 +41,16 @@ See `docs/architecture.md`.
 
 ## 6. Evaluation
 
-Only the small M2 experiment exists so far: `results/m2_results.md`. It used 10 made-up briefs, and only 3 of the 10 model calls finished, so the end-to-end product has not been evaluated yet. A proper test (at least 20 cases or 5 test users) comes in M4.
+**M2 (made up):** `results/m2_results.md`. 10 made-up briefs, and only 3 of the 10 model calls finished.
+
+**M4 (real briefs):** `eval/` holds the evaluation. It runs the whole AI pipeline (extract the requirements, then check a draft) over a set of cases and scores it against labels written by hand from the brief. See `eval/README.md`.
+
+- **Cases:** 20 real briefs from courses at the University of Luxembourg (Introduction to IT security, Business Software Systems, Modelling with UML, Operating Systems 2), plus the 10 made-up M2 briefs, which are reported separately. The real briefs are course material, so the brief files stay out of the public repository (`eval/cases_private/`, git-ignored). The labels (short key phrases) and the scores are in the repository. The failure cases with the real input and output are in `eval/results_private/` and go in the report, not on GitHub.
+- **Metrics:** requirement recall (did it find the rules I labelled?), verdict accuracy and the false "met" rate on cases with a draft, how many items the code dropped or downgraded, seconds per call, retries, tokens and cost per case.
+- **Runs:** `python eval/run_eval.py eval/configs/m3_baseline.json` (the M3 app: small model, prompt v2), `.../large_model.json` (larger model, same prompts), then one run per change. `python eval/compare.py` prints the before and after table.
+- **Issues and fixes:** `eval/ISSUES.md`. **Failure cases** with the real input and output are written to `eval/results/<run>.md` after each run.
+
+Status: the harness and the 20 labelled cases are ready. Results are not in yet, so no accuracy figure is claimed here.
 
 ## 7. Limitations, risks, privacy and ethics
 
@@ -57,11 +66,41 @@ Only the small M2 experiment exists so far: `results/m2_results.md`. It used 10 
 
 ## 8. Business case
 
-Not written yet.
+**Decision: students pay, through a free tier and a paid plan. Universities are not the first customer.**
+
+**Who and why.** The user is the student with several assignments at once, so the student is the first payer. A student can try Markr in one semester with no procurement. A university would first need a data-processing agreement, a say over where the data goes and a promise that briefs are not used to train models. That is too much for an MVP, so a university licence is a later step if students use it.
+
+**Price (a hypothesis to test, not a measured fact).**
+
+| Plan | What | Price |
+|---|---|---|
+| Free | 3 active assignments, 10 draft checks per month | 0 |
+| Plus | unlimited assignments, 100 draft checks per month (fair use), history | 2.99 EUR per month, cancel any time |
+
+**Costs.**
+
+- **AI:** about $0.00327 per action (3,800 input + 850 output tokens at $0.30 and $2.50 per 1M tokens, Gemini 3.5 Flash-Lite paid tier). The larger model costs about $0.00604. These token counts are the M2 estimate. The M4 evaluation records the real tokens per case and replaces them.
+- **Paid tier is required.** On Google's free tier, prompts can be used to improve Google's products, and on the paid tier they are not. A product that handles students' briefs and drafts must use the paid tier, so the figures above are paid-tier prices.
+- **Fixed cost:** $9.80 to $16.80 per month for hosting, from the M3 report. I use the high end.
+- **Usage assumptions (mine, to check with test users):** a free student does 10 AI actions a month ($0.033), a paying student 40 ($0.13).
+- **Payment fee assumption:** 0.25 EUR + 1.5% per charge, so a paying student leaves about 2.56 EUR after fees and AI. Dollars and euros are treated as equal in this rough estimate.
+
+**Break-even.** Fixed cost alone is covered by 7 paying students. With free users included, the AI cost of free users has to be paid for as well:
+
+| 500 users in total | paying | monthly result |
+|---|---|---|
+| 2% pay | 10 | -7 |
+| 3% pay | 15 | +6 |
+| 5% pay | 25 | +32 |
+| 10% pay | 50 | +97 |
+
+About 2.5% of users must pay at 500 users (4.5% at 200 users, 1.9% at 1,000). The free-tier limits cap what a free user can cost.
+
+**What could make this wrong.** Nobody has yet been asked whether they would pay 2.99 EUR, and the M1 interviews did not test price. In M4 I ask the test users that question. If almost nobody would pay, the next option is a licence for a department or course, where the lecturer gives Markr to a class.
 
 ## 9. AI tools I used
 
-I used Claude for the M1 and M2 write-ups, the test briefs and the first experiment script. For M3 it suggested the code for the Gemini client, the quote checks and the app, and helped me set up VS Code, git and Python. I typed and ran the code, tested it, and decided what to keep.
+I used Claude for the M1 and M2 write-ups, the test briefs and the first experiment script. For M3 it suggested the code for the Gemini client, the quote checks and the app, and helped me set up VS Code, git and Python. For M4 it wrote the dashboard, the SQLite storage, the .docx reader, the evaluation harness, a first draft of the labels for the real briefs, and the business case, including the price, which is its proposal. I installed and ran it, and decided what to keep.
 
 ## 10. Who did what
 

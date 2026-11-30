@@ -6,3 +6,8 @@ __pycache__/
 .history/
 .vscode/
 data/
+# private course material: briefs and drafts stay local; labels.json files are committed
+eval/cases_private/*/brief.*
+eval/cases_private/*/draft.*
+eval/cases_private/_unused/
+eval/results_private/

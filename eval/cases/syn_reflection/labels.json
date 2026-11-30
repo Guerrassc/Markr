@@ -1,0 +1,21 @@
+{
+ "source": "synthetic",
+ "requirements": [
+  [
+   "75",
+   "word"
+  ],
+  [
+   "plain text"
+  ],
+  [
+   "commit"
+  ],
+  [
+   "13 december"
+  ],
+  [
+   "declare"
+  ]
+ ]
+}

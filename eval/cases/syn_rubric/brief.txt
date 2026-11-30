@@ -1,0 +1,1 @@
+Rubric - Data analysis project. Data cleaning (20): missing values handled and documented. Visualisation (20): at least 3 charts, each with labelled axes. Interpretation (30): conclusions supported by the data. Code quality (20): runs end to end from the README. Presentation (10): max 8 pages. Submit notebook and PDF by 5 December.

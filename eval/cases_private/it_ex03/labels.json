@@ -1,0 +1,20 @@
+{
+ "source": "real",
+ "requirements": [
+  [
+   "encrypt 24"
+  ],
+  [
+   "e = 59"
+  ],
+  [
+   "ciphertext 32"
+  ],
+  [
+   "n = 55"
+  ],
+  [
+   "write a program"
+  ]
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "source": "real",
+ "requirements": [
+  [
+   "other approaches that do not change the size"
+  ],
+  [
+   "determine if d can correctly decide"
+  ],
+  [
+   "goal of an http flood"
+  ],
+  [
+   "how many of these packets per second"
+  ]
+ ]
+}

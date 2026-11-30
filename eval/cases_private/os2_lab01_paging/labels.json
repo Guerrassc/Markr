@@ -1,0 +1,23 @@
+{
+ "source": "real",
+ "requirements": [
+  [
+   "implement the fifo paging algorithm"
+  ],
+  [
+   "implement the interface pagingalgorithm"
+  ],
+  [
+   "determine the number of page faults"
+  ],
+  [
+   "detailed view of the pages"
+  ],
+  [
+   "optimal replacement"
+  ],
+  [
+   "lru"
+  ]
+ ]
+}

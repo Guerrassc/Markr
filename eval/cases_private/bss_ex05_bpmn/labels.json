@@ -1,0 +1,23 @@
+{
+ "source": "real",
+ "requirements": [
+  [
+   "only confirmed if the product is in stock"
+  ],
+  [
+   "needs to be manufactured"
+  ],
+  [
+   "data objects as input or output"
+  ],
+  [
+   "resource perspective"
+  ],
+  [
+   "enhance the private process"
+  ],
+  [
+   "use message flows"
+  ]
+ ]
+}

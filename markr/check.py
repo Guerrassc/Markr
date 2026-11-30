@@ -7,15 +7,15 @@ from markr.validate import validate_verdicts, word_count
 PROMPT = Path(__file__).parent.parent / "prompts" / "check_draft_v1.txt"
 
 
-def check_draft(requirements, draft, pages=None, on_attempt=None):
-    system = PROMPT.read_text(encoding="utf-8")
+def check_draft(requirements, draft, pages=None, on_attempt=None, prompt_path=None, model=None, stats=None):
+    system = Path(prompt_path or PROMPT).read_text(encoding="utf-8")
     numbered = "\n".join(f"{i}. {r['requirement']}" for i, r in enumerate(requirements, 1))
     facts = f"Word count (computed by code, do not recount): {word_count(draft)}"
     if pages:
         facts += f"\nPage count (computed by code): {pages}"
     user = f"REQUIREMENTS:\n{numbered}\n\nFACTS:\n{facts}\n\nDRAFT:\n{draft}"
 
-    verdicts = validate_verdicts(parse_json_list(ask_gemini(system, user, on_attempt=on_attempt)), draft)
+    verdicts = validate_verdicts(parse_json_list(ask_gemini(system, user, on_attempt=on_attempt, model=model, stats=stats)), draft)
     by_id = {str(v.get("id")): v for v in verdicts}
 
     results = []

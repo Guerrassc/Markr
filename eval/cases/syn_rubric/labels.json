@@ -1,0 +1,29 @@
+{
+ "source": "synthetic",
+ "requirements": [
+  [
+   "data cleaning",
+   "20"
+  ],
+  [
+   "3",
+   "chart"
+  ],
+  [
+   "label",
+   "axes"
+  ],
+  [
+   "readme"
+  ],
+  [
+   "8 page"
+  ],
+  [
+   "5 december"
+  ],
+  [
+   "notebook"
+  ]
+ ]
+}

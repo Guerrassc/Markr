@@ -1,0 +1,32 @@
+{
+ "source": "real",
+ "requirements": [
+  [
+   "online music store"
+  ],
+  [
+   "attributes for artist, title"
+  ],
+  [
+   "implement a trackdownloader class"
+  ],
+  [
+   "in a separate thread"
+  ],
+  [
+   "download has started"
+  ],
+  [
+   "shown periodically"
+  ],
+  [
+   "termination message"
+  ],
+  [
+   "does not terminate until all downloads are completed"
+  ],
+  [
+   "thread pool"
+  ]
+ ]
+}

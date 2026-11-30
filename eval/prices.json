@@ -1,0 +1,13 @@
+{
+ "note": "Fill in the price in USD per 1 million tokens from Google's pricing page, then re-run. Left empty on purpose.",
+ "models": {
+  "MARKR_MODEL_SMALL": {
+   "input": null,
+   "output": null
+  },
+  "MARKR_MODEL_LARGE": {
+   "input": null,
+   "output": null
+  }
+ }
+}

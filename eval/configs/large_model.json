@@ -1,0 +1,7 @@
+{
+ "name": "large_model",
+ "note": "Same prompts as M3, larger model",
+ "model_env": "MARKR_MODEL_LARGE",
+ "extract_prompt": "prompts/extract_requirements_v2.txt",
+ "check_prompt": "prompts/check_draft_v1.txt"
+}

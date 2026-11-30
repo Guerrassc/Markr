@@ -35,12 +35,17 @@ def load_env():
 load_env()
 
 
-def ask_gemini(system, user, timeout=TIMEOUT, attempts=ATTEMPTS, on_attempt=None):
-    """on_attempt(n, attempts, last_error) is called before each try, so the UI can show progress."""
-    for key in ("GEMINI_API_KEY", "MARKR_MODEL_SMALL"):
+def ask_gemini(system, user, timeout=TIMEOUT, attempts=ATTEMPTS, on_attempt=None, model=None, stats=None):
+    """on_attempt(n, attempts, last_error) is called before each try, so the UI can show progress.
+
+    model overrides MARKR_MODEL_SMALL (used by the evaluation). stats, if given, is a dict
+    that collects calls, tries, seconds and token counts.
+    """
+    for key in ("GEMINI_API_KEY",) + (() if model else ("MARKR_MODEL_SMALL",)):
         if not os.environ.get(key):
             raise LLMNotConfigured(f"{key} is missing in .env")
-    model = os.environ["MARKR_MODEL_SMALL"]
+    model = model or os.environ["MARKR_MODEL_SMALL"]
+    started = time.time()
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     headers = {"x-goog-api-key": os.environ["GEMINI_API_KEY"],
                "content-type": "application/json"}
@@ -60,9 +65,16 @@ def ask_gemini(system, user, timeout=TIMEOUT, attempts=ATTEMPTS, on_attempt=None
                 last_error = f"HTTP {r.status_code}"
             else:
                 r.raise_for_status()
-                parts = (r.json().get("candidates") or [{}])[0].get("content", {}).get("parts", [])
+                data = r.json()
+                parts = (data.get("candidates") or [{}])[0].get("content", {}).get("parts", [])
                 text = "".join(p.get("text", "") for p in parts)
                 if text:
+                    if stats is not None:
+                        usage = data.get("usageMetadata", {})
+                        for k, v in (("calls", 1), ("tries", attempt), ("seconds", time.time() - started),
+                                     ("input_tokens", usage.get("promptTokenCount", 0)),
+                                     ("output_tokens", usage.get("candidatesTokenCount", 0))):
+                            stats[k] = stats.get(k, 0) + v
                     return text
                 last_error = "empty response"
         except (requests.Timeout, requests.ConnectionError) as e:

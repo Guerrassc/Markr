@@ -1,0 +1,17 @@
+{
+ "source": "real",
+ "requirements": [
+  [
+   "continuous text"
+  ],
+  [
+   "model this process in bpmn"
+  ],
+  [
+   "bizagi modeler"
+  ],
+  [
+   "modeled in a sub-process"
+  ]
+ ]
+}

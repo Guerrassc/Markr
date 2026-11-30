@@ -1,0 +1,35 @@
+{
+ "source": "real",
+ "requirements": [
+  [
+   "what types of information could be used"
+  ],
+  [
+   "reconcile these conflicting demands"
+  ],
+  [
+   "describe the effect of each rule"
+  ],
+  [
+   "which of the inbound rules"
+  ],
+  [
+   "what would you do to fix them"
+  ],
+  [
+   "outbound firewall rules"
+  ],
+  [
+   "access facebook"
+  ],
+  [
+   "blocked from the internet entirely"
+  ],
+  [
+   "allow all icmp messages"
+  ],
+  [
+   "messages to depaul"
+  ]
+ ]
+}
