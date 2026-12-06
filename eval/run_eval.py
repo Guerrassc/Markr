@@ -13,10 +13,11 @@ Case folder: eval/cases/<id>/
                   "verdicts": [{"keys": ["pdf"], "status": "uncertain"}, ...]}
 
 A labelled requirement is FOUND when one extracted requirement (its text or its quote)
-contains all of its key strings. A labelled verdict is compared with the verdict for that
-matched requirement. Results go to eval/results_private/ (full, git-ignored) and eval/results/ (redacted for
+contains all of its key strings. A labelled verdict is compared with the verdict of the BEST matching
+item (see pick_item), not the first one: prompt v3 splits one sentence into several items that share a quote. Results go to eval/results_private/ (full, git-ignored) and eval/results/ (redacted for
 private cases, safe to commit), as <config name>.json and .md.
 """
+import hashlib
 import json
 import statistics
 import sys
@@ -43,6 +44,11 @@ def find_file(folder, stem):
     return None
 
 
+def missing_briefs(folders):
+    """Names of cases that have no brief file. Private briefs are git-ignored, so a fresh clone has only labels.json."""
+    return [f.name for f in folders if find_file(f, "brief") is None]
+
+
 def load_text(path):
     r = read_upload(path.name, path.read_bytes())
     return r.text, r.pages
@@ -51,6 +57,44 @@ def load_text(path):
 def matches(item, keys):
     hay = norm(item["requirement"] + " " + item["source_quote"])
     return all(norm(k) in hay for k in keys)
+
+
+def pick_item(kept, keys, claimed=(), mode="best"):
+    """Index of the checklist item that a labelled verdict should be scored against, or None.
+
+    mode "first" is the old behaviour (first item whose text or quote contains all keys). It is kept only
+    to reproduce old numbers: when the prompt splits one sentence into several items that share a quote,
+    every label whose keys occur in that quote lands on the first of them.
+
+    mode "best": among the items that match, prefer (1) the one whose own requirement text contains the
+    most keys (the quote is shared between siblings, the requirement text is not), then (2) an item that
+    no earlier label has taken, then (3) the shortest requirement (the most specific one), then (4) the
+    earliest. The verdict is never looked at, so the choice cannot favour the AI.
+    """
+    cands = [i for i, it in enumerate(kept) if matches(it, keys)]
+    if not cands:
+        return None
+    if mode == "first":
+        return cands[0]
+    def rank(i):
+        req = norm(kept[i]["requirement"])
+        return (-sum(norm(k) in req for k in keys), i in claimed, len(req), i)
+    return min(cands, key=rank)
+
+
+def score_verdicts(kept, results, labels, mode="best"):
+    """One row per labelled verdict, scored against its best-matching checklist item."""
+    rows, claimed = [], set()
+    for v in labels["verdicts"]:
+        idx = pick_item(kept, v["keys"], claimed, mode)
+        if idx is None:
+            rows.append({"keys": v["keys"], "expected": v["status"], "got": "not extracted"})
+        else:
+            claimed.add(idx)
+            rows.append({"keys": v["keys"], "expected": v["status"], "got": results[idx]["status"],
+                         "evidence": results[idx]["evidence"], "requirement": results[idx]["requirement"],
+                         "item": idx})
+    return rows
 
 
 def run_case(folder, cfg, model, ask=None):
@@ -97,14 +141,11 @@ def run_case(folder, cfg, model, ask=None):
             results = None
         if results is not None:
             rec["downgraded"] = sum(1 for r in results if "No matching quote" in r["note"])
-            for v in labels["verdicts"]:
-                idx = next((i for i, it in enumerate(kept) if matches(it, v["keys"])), None)
-                if idx is None:
-                    verdict_rows.append({"keys": v["keys"], "expected": v["status"], "got": "not extracted"})
-                else:
-                    verdict_rows.append({"keys": v["keys"], "expected": v["status"],
-                                         "got": results[idx]["status"], "evidence": results[idx]["evidence"],
-                                         "requirement": results[idx]["requirement"]})
+            # every item's verdict is kept, so a case can be re-scored without calling the AI again
+            rec["item_verdicts"] = [{"requirement": r["requirement"], "source_quote": it["source_quote"],
+                                     "status": r["status"], "evidence": r["evidence"]}
+                                    for it, r in zip(kept, results)]
+            verdict_rows = score_verdicts(kept, results, labels, cfg.get("verdict_match", "best"))
             rec["draft_excerpt"] = draft[:1500]
     rec["verdicts"] = verdict_rows
     rec["stats"] = stats
@@ -207,6 +248,9 @@ def redact(records):
         c = dict(r)
         if "items" in c:
             c["items"] = [{"requirement": gone, "source_quote": gone} for _ in c["items"]]
+        if "item_verdicts" in c:
+            c["item_verdicts"] = [{"requirement": gone, "source_quote": gone, "status": v["status"], "evidence": gone}
+                                  for v in c["item_verdicts"]]
         for key in ("brief_excerpt", "draft_excerpt"):
             if key in c:
                 c[key] = gone
@@ -246,7 +290,7 @@ def run_or_load(folder, cfg, model, cache, fresh):
     return rec
 
 
-def main(config_path, fresh=False):
+def main(config_path, fresh=False, split="dev"):
     cfg = json.loads(Path(config_path).read_text(encoding="utf-8"))
     model = os.environ.get(cfg["model_env"])
     if not model:
@@ -255,11 +299,24 @@ def main(config_path, fresh=False):
     # cases_private/ is git-ignored: briefs the university or a student has not allowed you to publish
     folders = sorted(p for d in ("cases", "cases_private") if (ROOT / "eval" / d).exists()
                      for p in (ROOT / "eval" / d).iterdir() if (p / "labels.json").exists())
+    # "dev" cases are the ones prompts are tuned on. "heldout" cases are never looked at while tuning:
+    # run them once, with a config that is already frozen (labels.json: "split": "heldout").
+    folders = [f for f in folders
+               if split == "all" or json.loads((f / "labels.json").read_text(encoding="utf-8")).get("split", "dev") == split]
+    if split == "heldout" and not folders:
+        sys.exit("No held-out cases found. Add labels.json with \"split\": \"heldout\" (see eval/README.md).")
+    gone = missing_briefs(folders)
+    if gone:
+        sys.exit("No brief file for " + str(len(gone)) + " case(s): " + ", ".join(gone) + ".\n"
+                 "Private briefs (brief.*) and drafts (draft.*) are git-ignored, so they are not in a fresh clone or a "
+                 "downloaded zip. Copy them from the computer that has them into the same eval/cases_private/<case>/ "
+                 "folders. Nothing was run and no AI call was made, so no partial result was written.")
+    run_name = cfg["name"] if split == "dev" else f"{cfg['name']}__{split}"
     records = []
     limited = 0
     for i, folder in enumerate(folders, 1):
         print(f"[{i}/{len(folders)}] {folder.name}", flush=True)
-        rec = flag_conflicts(run_or_load(folder, cfg, model, ROOT / "eval" / "results_private" / "cache" / cfg["name"], fresh))
+        rec = flag_conflicts(run_or_load(folder, cfg, model, ROOT / "eval" / "results_private" / "cache" / run_name, fresh))
         records.append(rec)
         limited = limited + 1 if rec["failed"] and "429" in rec["failed"] else 0
         if limited >= 3:
@@ -269,21 +326,31 @@ def main(config_path, fresh=False):
                      "run the same command again later, or enable billing for the key.")
         time.sleep(1)
     summary = summarize(records, prices_all.get(cfg["model_env"]))
+    summary["split"] = split
+    # fingerprint of what was run, so a held-out result can show that the prompts were not changed after it
+    summary["prompt_sha256"] = {k: hashlib.sha256((ROOT / cfg[k]).read_bytes()).hexdigest()[:12]
+                                for k in ("extract_prompt", "check_prompt")}
     # Full results (with the real inputs and outputs) stay on this computer in results_private/.
     # The results in eval/results/ are redacted for private cases and are safe to commit.
     for folder_name, recs in (("results_private", records), ("results", redact(records))):
         fails = failures(recs)
         out = ROOT / "eval" / folder_name
         out.mkdir(exist_ok=True)
-        (out / f"{cfg['name']}.json").write_text(
+        (out / f"{run_name}.json").write_text(
             json.dumps({"config": cfg, "model": model, "summary": summary, "failures": fails, "records": recs},
                        indent=1, ensure_ascii=False), encoding="utf-8")
-        (out / f"{cfg['name']}.md").write_text(markdown(cfg, model, summary, fails), encoding="utf-8")
+        (out / f"{run_name}.md").write_text(markdown(cfg, model, summary, fails), encoding="utf-8")
     print(json.dumps(summary, indent=1))
 
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if a != "--fresh"]
-    if len(args) != 1:
-        sys.exit("usage: python eval/run_eval.py eval/configs/<config>.json [--fresh]")
-    main(args[0], fresh="--fresh" in sys.argv)
+    argv = sys.argv[1:]
+    split = "dev"
+    if "--split" in argv:
+        k = argv.index("--split")
+        split = argv[k + 1] if k + 1 < len(argv) else ""
+        del argv[k:k + 2]
+    args = [a for a in argv if a != "--fresh"]
+    if len(args) != 1 or split not in ("dev", "heldout", "all"):
+        sys.exit("usage: python eval/run_eval.py eval/configs/<config>.json [--fresh] [--split dev|heldout|all]")
+    main(args[0], fresh="--fresh" in sys.argv, split=split)

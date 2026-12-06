@@ -1,0 +1,89 @@
+{
+ "source": "real",
+ "split": "heldout",
+ "requirements": [
+  [
+   "five steps"
+  ],
+  [
+   "real input"
+  ],
+  [
+   "architecture diagram"
+  ],
+  [
+   "demo video"
+  ],
+  [
+   "three known bugs"
+  ],
+  [
+   "who did what"
+  ],
+  [
+   "link to the video"
+  ],
+  [
+   "clear tag"
+  ],
+  [
+   "16 november"
+  ]
+ ],
+ "verdicts": [
+  {
+   "keys": [
+    "five steps"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "real input"
+   ],
+   "status": "missing"
+  },
+  {
+   "keys": [
+    "architecture diagram"
+   ],
+   "status": "uncertain"
+  },
+  {
+   "keys": [
+    "demo video"
+   ],
+   "status": "missing"
+  },
+  {
+   "keys": [
+    "three known bugs"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "who did what"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "link to the video"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "clear tag"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "16 november"
+   ],
+   "status": "uncertain"
+  }
+ ]
+}

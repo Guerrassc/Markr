@@ -135,4 +135,35 @@ assert msum["verdicts_scored"] == 2 and msum["verdicts_conflicting"] == 2 and ms
 assert "verdict_accuracy_without_conflicts" not in msum
 assert len(run_eval.failures([mrec])) == 1   # the label that expected "met" is wrong, nothing is hidden
 
+# --- a label goes to the BEST item, not the first one with the same quote (prompt v3 splits one sentence)
+sib = [{"requirement": "Submit the essay as a PDF.", "source_quote": "Submit as PDF via Moodle by Friday 14 November."},
+       {"requirement": "Submit the essay via Moodle.", "source_quote": "Submit as PDF via Moodle by Friday 14 November."},
+       {"requirement": "Submit by Friday 14 November, 23:59.", "source_quote": "Submit as PDF via Moodle by Friday 14 November."}]
+res = [{"requirement": r["requirement"], "status": s, "evidence": ""} for r, s in zip(sib, ("uncertain", "uncertain", "missing"))]
+assert run_eval.pick_item(sib, ["14 november"], mode="first") == 0      # old: the PDF item takes the date label
+assert run_eval.pick_item(sib, ["14 november"]) == 2 and run_eval.pick_item(sib, ["pdf"]) == 0
+assert run_eval.pick_item(sib, ["moodle"]) == 1 and run_eval.pick_item(sib, ["nothing"]) is None
+lab = {"verdicts": [{"keys": ["14 november"], "status": "missing"}, {"keys": ["pdf"], "status": "uncertain"}]}
+assert [r["got"] for r in run_eval.score_verdicts(sib, res, lab)] == ["missing", "uncertain"]
+assert [r["got"] for r in run_eval.score_verdicts(sib, res, lab, "first")] == ["uncertain", "uncertain"]
+# two items match equally well: an item that no earlier label took wins, so two labels do not pile onto one
+twin = [{"requirement": "Include a title page.", "source_quote": "Include a title page."},
+        {"requirement": "Include a title page.", "source_quote": "Include a title page."}]
+assert run_eval.pick_item(twin, ["title page"], claimed={0}) == 1
+# the verdict is never used to choose the item
+assert run_eval.pick_item(sib, ["14 november"]) == run_eval.pick_item(
+    [dict(i) for i in sib], ["14 november"])
+
+# --- held-out cases are skipped unless asked for, and every item's verdict is stored for re-scoring
+assert rec["item_verdicts"][0]["status"] == "met" and len(rec["item_verdicts"]) == len(rec["items"])
+rec["private"] = True
+assert all("evidence" in v and v["requirement"].startswith("[withheld") for v in run_eval.redact([rec])[0]["item_verdicts"])
+rec["private"] = False
+
+# --- a private case without its brief file is reported before any AI call (a fresh clone has only labels.json)
+_root = Path(tempfile.mkdtemp())
+(_root / "has_brief").mkdir(); (_root / "has_brief" / "brief.txt").write_text("x", encoding="utf-8")
+(_root / "labels_only").mkdir(); (_root / "labels_only" / "labels.json").write_text("{}", encoding="utf-8")
+assert run_eval.missing_briefs([_root / "has_brief", _root / "labels_only"]) == ["labels_only"]
+
 print("evaluation harness checks passed")

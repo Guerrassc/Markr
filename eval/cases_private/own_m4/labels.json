@@ -1,0 +1,44 @@
+{
+ "source": "real",
+ "split": "heldout",
+ "requirements": [
+  [
+   "20",
+   "cases"
+  ],
+  [
+   "test users"
+  ],
+  [
+   "results table"
+  ],
+  [
+   "before",
+   "after"
+  ],
+  [
+   "five issues"
+  ],
+  [
+   "commit"
+  ],
+  [
+   "three failure cases"
+  ],
+  [
+   "actual input and output"
+  ],
+  [
+   "cost figures"
+  ],
+  [
+   "one page"
+  ],
+  [
+   "evaluation data"
+  ],
+  [
+   "30 november"
+  ]
+ ]
+}

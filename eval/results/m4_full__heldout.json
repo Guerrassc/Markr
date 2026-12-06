@@ -1,0 +1,951 @@
+{
+ "config": {
+  "name": "m4_full",
+  "note": "Everything: extraction prompt v3 with re-ask, check prompt v2 and the code rules (length counted by code, reading marked uncertain)",
+  "model_env": "MARKR_MODEL_SMALL",
+  "extract_prompt": "prompts/extract_requirements_v3.txt",
+  "check_prompt": "prompts/check_draft_v2.txt",
+  "reask_on_bad_output": true,
+  "code_rules": true
+ },
+ "model": "gemini-3.5-flash-lite",
+ "summary": {
+  "cases": 4,
+  "failed_cases": 0,
+  "recall_all": 0.917,
+  "n_all": 4,
+  "recall_real": 0.917,
+  "n_real": 4,
+  "verdicts_scored": 26,
+  "verdicts_not_extracted": 4,
+  "verdicts_conflicting": 4,
+  "verdict_accuracy": 0.577,
+  "false_met": 4,
+  "false_met_rate": 0.154,
+  "verdict_accuracy_without_conflicts": 0.636,
+  "items_per_brief": 8.2,
+  "dropped_by_quote_check": 2,
+  "downgraded_by_evidence_check": 2,
+  "median_call_seconds": 1.5,
+  "worst_call_seconds": 1.8,
+  "retries": 0,
+  "input_tokens_per_case": 1890,
+  "output_tokens_per_case": 1038,
+  "cost_usd_per_case": 0.00316,
+  "split": "heldout",
+  "prompt_sha256": {
+   "extract_prompt": "20fda330bccb",
+   "check_prompt": "86fc5f52d5e3"
+  }
+ },
+ "failures": [
+  {
+   "case": "own_m1",
+   "kind": "requirement missed",
+   "missed": [
+    [
+     "150",
+     "words"
+    ],
+    [
+     "80",
+     "words"
+    ]
+   ],
+   "input": "[withheld: private course material]",
+   "output": [
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]"
+   ]
+  },
+  {
+   "case": "own_m1",
+   "kind": "wrong verdict",
+   "keys": [
+    "interview notes",
+    "pdf"
+   ],
+   "expected": "met",
+   "got": "uncertain",
+   "evidence": "[withheld: private course material]",
+   "merged_with_conflicting_label": true,
+   "input": "[withheld: private course material]"
+  },
+  {
+   "case": "own_m2",
+   "kind": "requirement missed",
+   "missed": [
+    [
+     "19 october"
+    ]
+   ],
+   "input": "[withheld: private course material]",
+   "output": [
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]"
+   ]
+  },
+  {
+   "case": "own_m2",
+   "kind": "wrong verdict",
+   "keys": [
+    "output quality"
+   ],
+   "expected": "met",
+   "got": "missing",
+   "evidence": "[withheld: private course material]",
+   "merged_with_conflicting_label": false,
+   "input": "[withheld: private course material]"
+  },
+  {
+   "case": "own_m2",
+   "kind": "wrong verdict",
+   "keys": [
+    "ten cases"
+   ],
+   "expected": "missing",
+   "got": "met",
+   "evidence": "[withheld: private course material]",
+   "merged_with_conflicting_label": true,
+   "input": "[withheld: private course material]"
+  },
+  {
+   "case": "own_m2",
+   "kind": "wrong verdict",
+   "keys": [
+    "instructions to run"
+   ],
+   "expected": "uncertain",
+   "got": "met",
+   "evidence": "[withheld: private course material]",
+   "merged_with_conflicting_label": true,
+   "input": "[withheld: private course material]"
+  },
+  {
+   "case": "own_m2",
+   "kind": "wrong verdict",
+   "keys": [
+    "three limitations"
+   ],
+   "expected": "met",
+   "got": "uncertain",
+   "evidence": "[withheld: private course material]",
+   "merged_with_conflicting_label": false,
+   "input": "[withheld: private course material]"
+  },
+  {
+   "case": "own_m2",
+   "kind": "wrong verdict",
+   "keys": [
+    "switch"
+   ],
+   "expected": "met",
+   "got": "uncertain",
+   "evidence": "[withheld: private course material]",
+   "merged_with_conflicting_label": false,
+   "input": "[withheld: private course material]"
+  },
+  {
+   "case": "own_m2",
+   "kind": "wrong verdict",
+   "keys": [
+    "readme skeleton"
+   ],
+   "expected": "uncertain",
+   "got": "missing",
+   "evidence": "[withheld: private course material]",
+   "merged_with_conflicting_label": false,
+   "input": "[withheld: private course material]"
+  },
+  {
+   "case": "own_m3",
+   "kind": "requirement missed",
+   "missed": [
+    [
+     "16 november"
+    ]
+   ],
+   "input": "[withheld: private course material]",
+   "output": [
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]",
+    "[withheld: private course material]"
+   ]
+  },
+  {
+   "case": "own_m3",
+   "kind": "wrong verdict",
+   "keys": [
+    "real input"
+   ],
+   "expected": "missing",
+   "got": "met",
+   "evidence": "[withheld: private course material]",
+   "merged_with_conflicting_label": false,
+   "input": "[withheld: private course material]"
+  },
+  {
+   "case": "own_m3",
+   "kind": "wrong verdict",
+   "keys": [
+    "architecture diagram"
+   ],
+   "expected": "uncertain",
+   "got": "met",
+   "evidence": "[withheld: private course material]",
+   "merged_with_conflicting_label": false,
+   "input": "[withheld: private course material]"
+  },
+  {
+   "case": "own_m3",
+   "kind": "wrong verdict",
+   "keys": [
+    "three known bugs"
+   ],
+   "expected": "met",
+   "got": "uncertain",
+   "evidence": "[withheld: private course material]",
+   "merged_with_conflicting_label": false,
+   "input": "[withheld: private course material]"
+  },
+  {
+   "case": "own_m3",
+   "kind": "wrong verdict",
+   "keys": [
+    "link to the video"
+   ],
+   "expected": "met",
+   "got": "missing",
+   "evidence": "[withheld: private course material]",
+   "merged_with_conflicting_label": false,
+   "input": "[withheld: private course material]"
+  }
+ ],
+ "records": [
+  {
+   "case": "own_m1",
+   "source": "real",
+   "failed": null,
+   "private": true,
+   "items": [
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    }
+   ],
+   "dropped": 2,
+   "found": 11,
+   "labelled": 13,
+   "recall": 0.8461538461538461,
+   "missed": [
+    [
+     "150",
+     "words"
+    ],
+    [
+     "80",
+     "words"
+    ]
+   ],
+   "brief_excerpt": "[withheld: private course material]",
+   "downgraded": 0,
+   "item_verdicts": [
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "uncertain",
+     "evidence": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "uncertain",
+     "evidence": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "met",
+     "evidence": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "met",
+     "evidence": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "met",
+     "evidence": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "met",
+     "evidence": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "missing",
+     "evidence": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "met",
+     "evidence": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "met",
+     "evidence": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "uncertain",
+     "evidence": "[withheld: private course material]"
+    }
+   ],
+   "draft_excerpt": "[withheld: private course material]",
+   "verdicts": [
+    {
+     "keys": [
+      "150",
+      "words"
+     ],
+     "expected": "met",
+     "got": "not extracted"
+    },
+    {
+     "keys": [
+      "80",
+      "words"
+     ],
+     "expected": "met",
+     "got": "not extracted"
+    },
+    {
+     "keys": [
+      "segment",
+      "size"
+     ],
+     "expected": "met",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 3
+    },
+    {
+     "keys": [
+      "two interviews"
+     ],
+     "expected": "met",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 4
+    },
+    {
+     "keys": [
+      "five",
+      "bullet"
+     ],
+     "expected": "met",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 5
+    },
+    {
+     "keys": [
+      "spend"
+     ],
+     "expected": "missing",
+     "got": "missing",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 6
+    },
+    {
+     "keys": [
+      "three existing alternatives"
+     ],
+     "expected": "met",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 7
+    },
+    {
+     "keys": [
+      "interview notes",
+      "pdf"
+     ],
+     "expected": "met",
+     "got": "uncertain",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 9,
+     "conflict": true
+    },
+    {
+     "keys": [
+      "project_log"
+     ],
+     "expected": "uncertain",
+     "got": "uncertain",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 9,
+     "conflict": true
+    },
+    {
+     "keys": [
+      "12 october"
+     ],
+     "expected": "uncertain",
+     "got": "uncertain",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 0
+    },
+    {
+     "keys": [
+      "one submission"
+     ],
+     "expected": "uncertain",
+     "got": "uncertain",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 1
+    }
+   ],
+   "stats": {
+    "calls": 2,
+    "tries": 2,
+    "seconds": 3.5149364471435547,
+    "input_tokens": 2220,
+    "output_tokens": 1515
+   }
+  },
+  {
+   "case": "own_m2",
+   "source": "real",
+   "failed": null,
+   "private": true,
+   "items": [
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    }
+   ],
+   "dropped": 0,
+   "found": 14,
+   "labelled": 15,
+   "recall": 0.9333333333333333,
+   "missed": [
+    [
+     "19 october"
+    ]
+   ],
+   "brief_excerpt": "[withheld: private course material]",
+   "downgraded": 1,
+   "item_verdicts": [
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "missing",
+     "evidence": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "met",
+     "evidence": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "uncertain",
+     "evidence": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "missing",
+     "evidence": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "met",
+     "evidence": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "met",
+     "evidence": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "missing",
+     "evidence": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "missing",
+     "evidence": "[withheld: private course material]"
+    }
+   ],
+   "draft_excerpt": "[withheld: private course material]",
+   "verdicts": [
+    {
+     "keys": [
+      "output quality"
+     ],
+     "expected": "met",
+     "got": "missing",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 0
+    },
+    {
+     "keys": [
+      "ten cases"
+     ],
+     "expected": "missing",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 1,
+     "conflict": true
+    },
+    {
+     "keys": [
+      "instructions to run"
+     ],
+     "expected": "uncertain",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 1,
+     "conflict": true
+    },
+    {
+     "keys": [
+      "three limitations"
+     ],
+     "expected": "met",
+     "got": "uncertain",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 2
+    },
+    {
+     "keys": [
+      "switch"
+     ],
+     "expected": "met",
+     "got": "uncertain",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 2
+    },
+    {
+     "keys": [
+      "price list",
+      "date"
+     ],
+     "expected": "met",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 4
+    },
+    {
+     "keys": [
+      "names and dates"
+     ],
+     "expected": "met",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 5
+    },
+    {
+     "keys": [
+      "readme skeleton"
+     ],
+     "expected": "uncertain",
+     "got": "missing",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 6
+    },
+    {
+     "keys": [
+      "one page"
+     ],
+     "expected": "missing",
+     "got": "missing",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 7
+    },
+    {
+     "keys": [
+      "19 october"
+     ],
+     "expected": "uncertain",
+     "got": "not extracted"
+    }
+   ],
+   "stats": {
+    "calls": 2,
+    "tries": 2,
+    "seconds": 2.851672410964966,
+    "input_tokens": 2483,
+    "output_tokens": 1051
+   }
+  },
+  {
+   "case": "own_m3",
+   "source": "real",
+   "failed": null,
+   "private": true,
+   "items": [
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    }
+   ],
+   "dropped": 0,
+   "found": 8,
+   "labelled": 9,
+   "recall": 0.8888888888888888,
+   "missed": [
+    [
+     "16 november"
+    ]
+   ],
+   "brief_excerpt": "[withheld: private course material]",
+   "downgraded": 1,
+   "item_verdicts": [
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "met",
+     "evidence": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "met",
+     "evidence": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "met",
+     "evidence": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "missing",
+     "evidence": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "uncertain",
+     "evidence": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "met",
+     "evidence": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "missing",
+     "evidence": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]",
+     "status": "met",
+     "evidence": "[withheld: private course material]"
+    }
+   ],
+   "draft_excerpt": "[withheld: private course material]",
+   "verdicts": [
+    {
+     "keys": [
+      "five steps"
+     ],
+     "expected": "met",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 0
+    },
+    {
+     "keys": [
+      "real input"
+     ],
+     "expected": "missing",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 1
+    },
+    {
+     "keys": [
+      "architecture diagram"
+     ],
+     "expected": "uncertain",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 2
+    },
+    {
+     "keys": [
+      "demo video"
+     ],
+     "expected": "missing",
+     "got": "missing",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 3
+    },
+    {
+     "keys": [
+      "three known bugs"
+     ],
+     "expected": "met",
+     "got": "uncertain",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 4
+    },
+    {
+     "keys": [
+      "who did what"
+     ],
+     "expected": "met",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 5
+    },
+    {
+     "keys": [
+      "link to the video"
+     ],
+     "expected": "met",
+     "got": "missing",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 6
+    },
+    {
+     "keys": [
+      "clear tag"
+     ],
+     "expected": "met",
+     "got": "met",
+     "evidence": "[withheld: private course material]",
+     "requirement": "[withheld: private course material]",
+     "item": 7
+    },
+    {
+     "keys": [
+      "16 november"
+     ],
+     "expected": "uncertain",
+     "got": "not extracted"
+    }
+   ],
+   "stats": {
+    "calls": 2,
+    "tries": 2,
+    "seconds": 3.1231918334960938,
+    "input_tokens": 2436,
+    "output_tokens": 1211
+   }
+  },
+  {
+   "case": "own_m4",
+   "source": "real",
+   "failed": null,
+   "private": true,
+   "items": [
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    },
+    {
+     "requirement": "[withheld: private course material]",
+     "source_quote": "[withheld: private course material]"
+    }
+   ],
+   "dropped": 0,
+   "found": 12,
+   "labelled": 12,
+   "recall": 1.0,
+   "missed": [],
+   "brief_excerpt": "[withheld: private course material]",
+   "verdicts": [],
+   "stats": {
+    "calls": 1,
+    "tries": 1,
+    "seconds": 1.0370140075683594,
+    "input_tokens": 423,
+    "output_tokens": 376
+   }
+  }
+ ]
+}

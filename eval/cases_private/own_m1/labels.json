@@ -1,0 +1,123 @@
+{
+ "source": "real",
+ "split": "heldout",
+ "requirements": [
+  [
+   "one submission"
+  ],
+  [
+   "150",
+   "words"
+  ],
+  [
+   "segment",
+   "size"
+  ],
+  [
+   "two interviews"
+  ],
+  [
+   "five",
+   "bullet"
+  ],
+  [
+   "spend"
+  ],
+  [
+   "three existing alternatives"
+  ],
+  [
+   "fall short"
+  ],
+  [
+   "value proposition"
+  ],
+  [
+   "80",
+   "words"
+  ],
+  [
+   "interview notes",
+   "pdf"
+  ],
+  [
+   "project_log"
+  ],
+  [
+   "12 october"
+  ]
+ ],
+ "verdicts": [
+  {
+   "keys": [
+    "150",
+    "words"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "80",
+    "words"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "segment",
+    "size"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "two interviews"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "five",
+    "bullet"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "spend"
+   ],
+   "status": "missing"
+  },
+  {
+   "keys": [
+    "three existing alternatives"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "interview notes",
+    "pdf"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "project_log"
+   ],
+   "status": "uncertain"
+  },
+  {
+   "keys": [
+    "12 october"
+   ],
+   "status": "uncertain"
+  },
+  {
+   "keys": [
+    "one submission"
+   ],
+   "status": "uncertain"
+  }
+ ]
+}

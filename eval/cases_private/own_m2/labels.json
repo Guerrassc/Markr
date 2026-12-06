@@ -1,0 +1,115 @@
+{
+ "source": "real",
+ "split": "heldout",
+ "requirements": [
+  [
+   "two candidate approaches"
+  ],
+  [
+   "output quality"
+  ],
+  [
+   "vendor lock-in"
+  ],
+  [
+   "real experiment"
+  ],
+  [
+   "ten cases"
+  ],
+  [
+   "instructions to run"
+  ],
+  [
+   "three limitations"
+  ],
+  [
+   "switch"
+  ],
+  [
+   "architecture sketch"
+  ],
+  [
+   "price list",
+   "date"
+  ],
+  [
+   "plan to the mvp"
+  ],
+  [
+   "names and dates"
+  ],
+  [
+   "readme skeleton"
+  ],
+  [
+   "one page"
+  ],
+  [
+   "19 october"
+  ]
+ ],
+ "verdicts": [
+  {
+   "keys": [
+    "output quality"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "ten cases"
+   ],
+   "status": "missing"
+  },
+  {
+   "keys": [
+    "instructions to run"
+   ],
+   "status": "uncertain"
+  },
+  {
+   "keys": [
+    "three limitations"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "switch"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "price list",
+    "date"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "names and dates"
+   ],
+   "status": "met"
+  },
+  {
+   "keys": [
+    "readme skeleton"
+   ],
+   "status": "uncertain"
+  },
+  {
+   "keys": [
+    "one page"
+   ],
+   "status": "missing"
+  },
+  {
+   "keys": [
+    "19 october"
+   ],
+   "status": "uncertain"
+  }
+ ]
+}
